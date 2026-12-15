@@ -1008,3 +1008,30 @@ if (footerCopyright) {
 
 }
 
+/* =====================================
+   IMAGEN DEL ESTUDIO DE RADIO
+===================================== */
+
+.hero {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 21, 46, 0.98) 0%,
+      rgba(8, 21, 46, 0.88) 42%,
+      rgba(8, 21, 46, 0.20) 100%
+    ),
+    url("estudio-pisciotti-stereo.webp") right center / cover no-repeat;
+}
+
+@media (max-width: 650px) {
+  .hero {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 21, 46, 0.94),
+        rgba(8, 21, 46, 0.72)
+      ),
+      url("estudio-pisciotti-stereo.webp") center / cover no-repeat;
+  }
+}
+
