@@ -4,85 +4,360 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pisciotti Stereo 2.0, la voz que educa, informa y conecta.">
-  <title>Pisciotti Stereo 2.0 | Radio Online</title>
+
+  <meta name="description" content="Pisciotti Stereo 2.0: la voz que educa, informa y conecta desde Caño de Palma, El Banco, Magdalena.">
+
+  <meta name="theme-color" content="#08152e">
+
+  <title>Pisciotti Stereo 2.0 | La voz que conecta</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+  <!-- ENCABEZADO -->
   <header class="header">
-    <a class="brand" href="#inicio">
-      <span class="brand-icon">📻</span>
-      <span>PISCIOTTI <b>STEREO 2.0</b></span>
-    </a>
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#programacion">Programación</a>
-      <a href="#educacion">Educación</a>
-      <a href="#comunidad">Comunidad</a>
-    </nav>
+    <div class="container nav-container">
+
+      <a href="#inicio" class="brand">
+        <span class="brand-icon">📻</span>
+        <span class="brand-name">
+          PISCIOTTI
+          <strong>STEREO 2.0</strong>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Abrir menú" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#inicio">Inicio</a>
+        <a href="#programacion">Programación</a>
+        <a href="#voces">Voces</a>
+        <a href="#podcasts">Podcasts</a>
+        <a href="#comunidad">Comunidad</a>
+      </nav>
+
+    </div>
   </header>
 
   <main>
+
+    <!-- PORTADA PRINCIPAL -->
     <section class="hero" id="inicio">
-      <span class="live">● RADIO ONLINE</span>
-      <h1>PISCIOTTI<br><span>STEREO 2.0</span></h1>
-      <p>La voz que educa, informa y conecta.</p>
-      <div class="player">
-        <span class="equalizer">♫</span>
-        <div>
-          <strong>ESCUCHA NUESTRA EMISORA</strong>
-          <small>Estamos preparando nuestra transmisión</small>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+
+        <span class="hero-label">
+          ● EMISORA EDUCATIVA Y COMUNITARIA
+        </span>
+
+        <p class="hero-location">
+          CAÑO DE PALMA · EL BANCO · MAGDALENA
+        </p>
+
+        <h1>
+          PISCIOTTI
+          <span>STEREO 2.0</span>
+        </h1>
+
+        <div class="gold-line"></div>
+
+        <p class="hero-slogan">
+          La voz que educa, informa y conecta.
+        </p>
+
+        <p class="hero-description">
+          Un espacio donde la educación, la cultura,
+          la creatividad y las voces de nuestra comunidad
+          se encuentran.
+        </p>
+
+        <a href="#escuchar" class="btn-primary">
+          🎧 ESCUCHAR EMISORA
+        </a>
+
+      </div>
+
+      <div class="hero-bottom">
+        <span>EDUCACIÓN</span>
+        <span>·</span>
+        <span>CULTURA</span>
+        <span>·</span>
+        <span>COMUNIDAD</span>
+      </div>
+    </section>
+
+    <!-- REPRODUCTOR -->
+    <section class="listen-section" id="escuchar">
+      <div class="container">
+
+        <div class="player-card">
+
+          <div class="player-icon">
+            <span>♫</span>
+          </div>
+
+          <div class="player-info">
+            <span class="player-label">
+              NUESTRA TRANSMISIÓN
+            </span>
+
+            <h2>Escucha Pisciotti Stereo</h2>
+
+            <p id="playerStatus">
+              Estamos preparando nuestra señal en vivo.
+            </p>
+          </div>
+
+          <button id="playButton" class="play-button"
+            aria-label="Reproducir emisora">
+            ▶
+          </button>
+
         </div>
-        <button id="playButton" aria-label="Reproducir radio">▶</button>
+
+        <p class="player-note">
+          La transmisión estará disponible cuando se conecte
+          el servidor de radio.
+        </p>
+
       </div>
-      <p class="notice" id="playerStatus">Próximamente: transmisión en vivo.</p>
     </section>
 
+    <!-- PROGRAMACIÓN -->
     <section class="section" id="programacion">
-      <h2>Nuestra programación</h2>
-      <p>Un espacio para aprender, informar y compartir.</p>
-      <div class="cards">
-        <article class="card">
-          <span>🌅</span>
-          <h3>Buenos días, comunidad</h3>
-          <p>Noticias, mensajes y acontecimientos de nuestra tierra.</p>
-        </article>
-        <article class="card">
-          <span>📚</span>
-          <h3>Aula al aire</h3>
-          <p>Lectura, escritura, matemáticas, inglés y aprendizaje.</p>
-        </article>
-        <article class="card">
-          <span>🎙️</span>
-          <h3>Voces estudiantiles</h3>
-          <p>Ideas, entrevistas y talentos de nuestros estudiantes.</p>
-        </article>
-        <article class="card">
-          <span>🌿</span>
-          <h3>Voces de mi tierra</h3>
-          <p>Cultura, tradiciones, historias y patrimonio.</p>
-        </article>
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-kicker">LO QUE TENEMOS PARA TI</span>
+          <h2>Nuestra programación</h2>
+          <p>
+            Contenidos que informan, enseñan, entretienen
+            y fortalecen nuestra identidad.
+          </p>
+        </div>
+
+        <div class="program-grid">
+
+          <article class="program-card">
+            <div class="program-icon">🌅</div>
+            <h3>Buenos días, comunidad</h3>
+            <p>
+              Noticias, mensajes, acontecimientos
+              y novedades de nuestra comunidad.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-icon">📚</div>
+            <h3>Aula al aire</h3>
+            <p>
+              Lectura, escritura, matemáticas,
+              inglés y experiencias de aprendizaje.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-icon">🎙️</div>
+            <h3>Voces estudiantiles</h3>
+            <p>
+              Entrevistas, opiniones, noticias
+              y talentos de nuestros estudiantes.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-icon">🌿</div>
+            <h3>Voces de mi tierra</h3>
+            <p>
+              Tradiciones, relatos, cultura,
+              patrimonio y memoria de nuestra región.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-icon">🌾</div>
+            <h3>Campo y conocimiento</h3>
+            <p>
+              Agricultura, ambiente, producción
+              agropecuaria y saberes del territorio.
+            </p>
+          </article>
+
+          <article class="program-card">
+            <div class="program-icon">💡</div>
+            <h3>Ideas que transforman</h3>
+            <p>
+              Creatividad, ciencia, tecnología
+              y proyectos que construyen futuro.
+            </p>
+          </article>
+
+        </div>
       </div>
     </section>
 
-    <section class="section education" id="educacion">
-      <h2>La educación también se escucha</h2>
-      <p>Un micrófono abierto al conocimiento, la creatividad y la participación.</p>
+    <!-- VOCES ESTUDIANTILES -->
+    <section class="student-section" id="voces">
+      <div class="container student-content">
+
+        <div class="student-text">
+          <span class="section-kicker">EL PROTAGONISMO ES NUESTRO</span>
+
+          <h2>Las voces de nuestros estudiantes</h2>
+
+          <p>
+            Aquí los estudiantes tienen la palabra.
+            Un espacio para expresar ideas, desarrollar
+            habilidades comunicativas, investigar,
+            entrevistar y compartir sus talentos.
+          </p>
+
+          <a href="#contacto" class="btn-secondary">
+            PARTICIPA CON TU VOZ
+          </a>
+        </div>
+
+        <div class="student-visual">
+          <div class="microphone">🎤</div>
+          <div class="sound-wave">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p>¡Tu voz también cuenta!</p>
+        </div>
+
+      </div>
     </section>
 
-    <section class="section" id="comunidad">
-      <h2>Una emisora para todos</h2>
-      <p>Desde Caño de Palma, El Banco, Magdalena, conectamos nuestra comunidad con Colombia y el mundo.</p>
+    <!-- PODCASTS -->
+    <section class="section" id="podcasts">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-kicker">CONTENIDOS PARA ESCUCHAR</span>
+          <h2>Nuestros podcasts</h2>
+          <p>
+            Historias, conversaciones y aprendizajes
+            que permanecen disponibles para nuestra comunidad.
+          </p>
+        </div>
+
+        <div class="podcast-grid">
+
+          <article class="podcast-card">
+            <span>🎧</span>
+            <h3>Historias de mi escuela</h3>
+            <p>Experiencias y recuerdos de nuestra comunidad educativa.</p>
+            <small>PRÓXIMAMENTE</small>
+          </article>
+
+          <article class="podcast-card">
+            <span>🗣️</span>
+            <h3>Hablemos de educación</h3>
+            <p>Conversaciones sobre enseñanza, aprendizaje y convivencia.</p>
+            <small>PRÓXIMAMENTE</small>
+          </article>
+
+          <article class="podcast-card">
+            <span>🌎</span>
+            <h3>Memorias de mi tierra</h3>
+            <p>Relatos, personajes y tradiciones de nuestro territorio.</p>
+            <small>PRÓXIMAMENTE</small>
+          </article>
+
+        </div>
+
+      </div>
     </section>
+
+    <!-- COMUNIDAD -->
+    <section class="community-section" id="comunidad">
+      <div class="container community-content">
+
+        <span class="section-kicker">UNA VOZ QUE NOS UNE</span>
+
+        <h2>Somos escuela, somos comunidad</h2>
+
+        <p>
+          Desde Caño de Palma, El Banco, Magdalena,
+          construimos un espacio de participación,
+          identidad, conocimiento y comunicación
+          para Colombia y el mundo.
+        </p>
+
+        <div class="community-values">
+          <span>EDUCACIÓN</span>
+          <span>CULTURA</span>
+          <span>IDENTIDAD</span>
+          <span>PARTICIPACIÓN</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section contact-section" id="contacto">
+      <div class="container contact-content">
+
+        <div class="section-heading">
+          <span class="section-kicker">CONSTRUYAMOS JUNTOS</span>
+          <h2>¿Tienes algo que contar?</h2>
+          <p>
+            Invitamos a estudiantes, docentes,
+            familias y habitantes de nuestra comunidad
+            a participar en Pisciotti Stereo 2.0.
+          </p>
+        </div>
+
+        <a href="mailto:" class="btn-primary contact-button">
+          ✉️ CONTÁCTANOS
+        </a>
+
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    <h3>PISCIOTTI STEREO 2.0</h3>
-    <p>La voz que educa, informa y conecta.</p>
-    <small>© 2026 · Proyecto comunitario y educativo.</small>
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-brand">
+        <span>📻</span>
+        <h2>PISCIOTTI STEREO 2.0</h2>
+      </div>
+
+      <p>La voz que educa, informa y conecta.</p>
+
+      <p class="footer-location">
+        Caño de Palma · El Banco · Magdalena · Colombia
+      </p>
+
+      <div class="footer-line"></div>
+
+      <small>
+        © 2026 Pisciotti Stereo 2.0.
+        Proyecto educativo y comunitario.
+      </small>
+
+    </div>
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>
 
