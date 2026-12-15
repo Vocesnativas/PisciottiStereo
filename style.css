@@ -1035,3 +1035,25 @@ if (footerCopyright) {
   }
 }
 
+/* LIMPIEZA VISUAL DE LA PORTADA */
+
+.hero::before,
+.hero::after {
+  display: none;
+}
+
+/* MEJORAR LA PRESENTACIÓN DE LA FOTOGRAFÍA */
+
+.hero {
+  background-position: center, right center;
+  background-size: cover, cover;
+}
+
+/* MANTENER LA LECTURA DEL TEXTO EN CELULARES */
+
+@media (max-width: 650px) {
+  .hero {
+    background-position: center, 65% center;
+  }
+}
+
