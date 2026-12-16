@@ -1135,3 +1135,81 @@ if (footerCopyright) {
   }
 }
 
+/* =====================================
+   NOTICIAS ESCOLARES
+===================================== */
+
+.news-section {
+  background: #f4f6fa;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.news-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(8, 21, 46, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(8, 21, 46, 0.1);
+}
+
+.news-icon {
+  min-height: 125px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #102d54, #173b68);
+  color: #e5bd68;
+  font-size: 48px;
+}
+
+.news-content {
+  padding: 24px;
+}
+
+.news-content > span {
+  color: #b28a39;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+
+.news-content h3 {
+  color: #08152e;
+  font-size: 19px;
+  margin: 9px 0;
+}
+
+.news-content p {
+  color: #68758a;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.news-content small {
+  color: #8b6a2c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@media (max-width: 850px) {
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
