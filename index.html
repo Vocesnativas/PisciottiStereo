@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* GALERÍA INSTITUCIONAL */
     .gallery-section {
       background: #f4f6fa;
       padding: 75px 0;
@@ -138,7 +137,6 @@
       font-size: 14px;
     }
 
-    /* HORARIOS DE PROGRAMACIÓN */
     .schedule-block {
       margin-top: 48px;
       background: #fff;
@@ -446,24 +444,24 @@
           </div>
 
           <!-- PROGRAMACIÓN DEL SÁBADO -->
-<div class="schedule-saturday">
-  <h3>🎶 Sábados de música y propagandas</h3>
+          <div class="schedule-saturday">
+            <h3>🎶 Sábados de música y propagandas</h3>
 
-  <p class="schedule-intro">
-    De 5:00 a. m. a 4:00 p. m. disfruta una programación
-    especial para compartir música, enviar saludos y conocer
-    los anuncios de nuestra comunidad.
-  </p>
+            <p class="schedule-intro">
+              De 5:00 a. m. a 4:00 p. m. disfruta una programación
+              especial para compartir música, enviar saludos y conocer
+              los anuncios de nuestra comunidad.
+            </p>
 
-  <ul>
-    <li>5:00 a. m. – 8:00 a. m.: Música del recuerdo.</li>
-    <li>8:00 a. m. – 10:00 a. m.: Música variada.</li>
-    <li>10:00 a. m. – 12:00 m.: Complacencias y dedicatorias.</li>
-    <li>12:00 m. – 2:00 p. m.: Música tropical y regional.</li>
-    <li>2:00 p. m. – 4:00 p. m.: Música variada y propagandas.</li>
-  </ul>
-</div>
-      </div>
+            <ul>
+              <li>5:00 a. m. – 8:00 a. m.: Música del recuerdo.</li>
+              <li>8:00 a. m. – 10:00 a. m.: Música variada.</li>
+              <li>10:00 a. m. – 12:00 m.: Complacencias y dedicatorias.</li>
+              <li>12:00 m. – 2:00 p. m.: Música tropical y regional.</li>
+              <li>2:00 p. m. – 4:00 p. m.: Música variada y propagandas.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -581,7 +579,7 @@
       </div>
     </section>
 
-    <!-- GALERÍA INSTITUCIONAL ORGANIZADA POR CATEGORÍAS -->
+    <!-- GALERÍA INSTITUCIONAL -->
     <section class="gallery-section" id="galeria">
       <div class="container">
         <div class="section-heading">
@@ -601,7 +599,7 @@
       </div>
     </section>
 
-    <!-- PROYECTO DESTACADO: LABORATORIO AGROPECUARIO -->
+    <!-- LABORATORIO AGROPECUARIO -->
     <section class="section" id="laboratorio">
       <div class="container">
         <div class="section-heading">
@@ -656,38 +654,32 @@
     </section>
 
     <!-- CONTACTO -->
-<section class="section contact-section" id="contacto">
-  <div class="container contact-content">
-    <div class="section-heading">
-      <span class="section-kicker">CONSTRUYAMOS JUNTOS</span>
-      <h2>¿Tienes algo que contar?</h2>
-      <p>
-        Invitamos a estudiantes, docentes, familias y habitantes
-        de nuestra comunidad a participar en Pisciotti Stereo 2.0.
-        Envíanos tus saludos, propuestas, noticias y mensajes.
-      </p>
-    </div>
+    <section class="section contact-section" id="contacto">
+      <div class="container contact-content">
+        <div class="section-heading">
+          <span class="section-kicker">CONSTRUYAMOS JUNTOS</span>
+          <h2>¿Tienes algo que contar?</h2>
+          <p>
+            Invitamos a estudiantes, docentes, familias y habitantes
+            de nuestra comunidad a participar en Pisciotti Stereo 2.0.
+            Envíanos tus saludos, propuestas, noticias y mensajes.
+          </p>
+        </div>
 
-    <div class="contact-buttons">
-      <a class="btn-primary"
-         href="mailto:pisciottistereo@outlook.com">
-        ✉️ ESCRIBIR POR CORREO
-      </a>
+        <div class="contact-buttons">
+          <a class="btn-primary"
+             href="mailto:pisciottistereo@outlook.com">
+            ✉️ ESCRIBIR POR CORREO
+          </a>
 
-      <button class="btn-secondary" type="button" disabled
-              title="Próximamente habilitaremos WhatsApp">
-        📱 WHATSAPP PRÓXIMAMENTE
-      </button>
-    </div>
-
-    <p class="player-note">
-      Correo oficial: pisciottistereo@outlook.com
-    </p>
-  </div>
-</section>
+          <button class="btn-secondary" type="button" disabled
+                  title="Próximamente habilitaremos WhatsApp">
+            📱 WHATSAPP PRÓXIMAMENTE
+          </button>
+        </div>
 
         <p class="player-note">
-          Próximamente habilitaremos nuestro canal de contacto institucional.
+          Correo oficial: pisciottistereo@outlook.com
         </p>
       </div>
     </section>
@@ -842,7 +834,10 @@
             imageCard.className = "gallery-card";
             imageCard.tabIndex = 0;
             imageCard.setAttribute("role", "button");
-            imageCard.setAttribute("aria-label", "Ampliar fotografía de " + category.title);
+            imageCard.setAttribute(
+              "aria-label",
+              "Ampliar fotografía de " + category.title
+            );
 
             const image = document.createElement("img");
             image.src = photo.download_url;
