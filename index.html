@@ -16,11 +16,32 @@
       padding: 75px 0;
     }
 
+    .gallery-category {
+      margin-top: 45px;
+    }
+
+    .gallery-category-heading {
+      border-left: 5px solid #c69b42;
+      padding: 8px 18px;
+      margin-bottom: 22px;
+    }
+
+    .gallery-category-heading h3 {
+      color: #102447;
+      font-size: 23px;
+      margin: 0 0 7px;
+    }
+
+    .gallery-category-heading p {
+      color: #647084;
+      margin: 0;
+      font-size: 14px;
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
-      margin-top: 35px;
     }
 
     .gallery-card {
@@ -71,10 +92,9 @@
     }
 
     .gallery-empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 25px;
       color: #647084;
+      padding: 15px;
+      font-size: 14px;
     }
 
     .gallery-lightbox {
@@ -376,7 +396,7 @@
       </div>
     </section>
 
-    <!-- NUEVA GALERÍA INSTITUCIONAL -->
+    <!-- GALERÍA INSTITUCIONAL ORGANIZADA POR CATEGORÍAS -->
     <section class="gallery-section" id="galeria">
       <div class="container">
         <div class="section-heading">
@@ -392,7 +412,7 @@
           Cargando fotografías institucionales...
         </div>
 
-        <div id="galleryGrid" class="gallery-grid"></div>
+        <div id="galleryCategories"></div>
       </div>
     </section>
 
@@ -531,7 +551,7 @@
       }
     ];
 
-    const galleryGrid = document.getElementById("galleryGrid");
+    const galleryContainer = document.getElementById("galleryCategories");
     const galleryStatus = document.getElementById("galleryStatus");
     const lightbox = document.getElementById("galleryLightbox");
     const largeImage = document.getElementById("galleryLargeImage");
@@ -566,30 +586,13 @@
 
     async function loadGallery() {
       let totalPhotos = 0;
+      let loadedCategories = 0;
 
       for (const category of galleryCategories) {
-        const card = document.createElement("article");
-        card.className = "gallery-card";
-
-        const info = document.createElement("div");
-        info.className = "gallery-card-info";
-
-        const heading = document.createElement("h3");
-        heading.textContent = category.title;
-
-        const description = document.createElement("p");
-        description.textContent = category.description;
-
-        info.appendChild(heading);
-        info.appendChild(description);
-        card.appendChild(info);
-
-        galleryGrid.appendChild(card);
-
         try {
           const apiUrl =
             "https://api.github.com/repos/vocesnativas/PisciottiStereo/contents/" +
-            encodeURIComponent(category.folder).replace(/%2F/g, "/") +
+            encodeURIComponent(category.folder) +
             "?ref=main";
 
           const response = await fetch(apiUrl);
@@ -606,24 +609,39 @@
           );
 
           if (photos.length === 0) {
-            card.remove();
             continue;
           }
 
-          totalPhotos += photos.length;
+          const categorySection = document.createElement("section");
+          categorySection.className = "gallery-category";
+
+          const categoryHeading = document.createElement("div");
+          categoryHeading.className = "gallery-category-heading";
+
+          const heading = document.createElement("h3");
+          heading.textContent = category.title;
+
+          const description = document.createElement("p");
+          description.textContent = category.description;
+
+          categoryHeading.appendChild(heading);
+          categoryHeading.appendChild(description);
+          categorySection.appendChild(categoryHeading);
+
+          const categoryGrid = document.createElement("div");
+          categoryGrid.className = "gallery-grid";
 
           for (const photo of photos) {
             const imageCard = document.createElement("article");
             imageCard.className = "gallery-card";
+            imageCard.tabIndex = 0;
+            imageCard.setAttribute("role", "button");
+            imageCard.setAttribute("aria-label", "Ampliar fotografía de " + category.title);
 
             const image = document.createElement("img");
             image.src = photo.download_url;
             image.alt = category.title;
             image.loading = "lazy";
-
-            image.addEventListener("click", function() {
-              openGalleryImage(photo.download_url, category.title);
-            });
 
             const imageInfo = document.createElement("div");
             imageInfo.className = "gallery-card-info";
@@ -644,13 +662,23 @@
               openGalleryImage(photo.download_url, category.title);
             });
 
-            galleryGrid.appendChild(imageCard);
+            imageCard.addEventListener("keydown", function(event) {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openGalleryImage(photo.download_url, category.title);
+              }
+            });
+
+            categoryGrid.appendChild(imageCard);
           }
 
-          card.remove();
+          categorySection.appendChild(categoryGrid);
+          galleryContainer.appendChild(categorySection);
+
+          totalPhotos += photos.length;
+          loadedCategories++;
 
         } catch (error) {
-          card.remove();
           console.error("Error cargando " + category.folder, error);
         }
       }
@@ -658,7 +686,8 @@
       if (totalPhotos > 0) {
         galleryStatus.textContent =
           "Explora nuestras " + totalPhotos +
-          " fotografías de la comunidad educativa.";
+          " fotografías organizadas en " + loadedCategories +
+          " categorías de la comunidad educativa.";
       } else {
         galleryStatus.textContent =
           "No fue posible cargar las fotografías. Intenta actualizar la página.";
@@ -672,4 +701,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
