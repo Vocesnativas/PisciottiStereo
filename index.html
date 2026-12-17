@@ -138,6 +138,81 @@
       font-size: 14px;
     }
 
+    /* HORARIOS DE PROGRAMACIÓN */
+    .schedule-block {
+      margin-top: 48px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 5px 22px rgba(0,0,0,.07);
+    }
+
+    .schedule-block h3 {
+      color: #102447;
+      font-size: 23px;
+      margin: 0 0 8px;
+    }
+
+    .schedule-intro {
+      color: #647084;
+      margin: 0 0 20px;
+      line-height: 1.6;
+    }
+
+    .schedule-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      padding: 13px 15px;
+      text-align: left;
+      border-bottom: 1px solid #e7ebf1;
+      vertical-align: top;
+    }
+
+    .schedule-table th {
+      background: #102447;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .schedule-table td:first-child {
+      color: #9a742b;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .schedule-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .schedule-saturday {
+      margin-top: 30px;
+      padding: 23px;
+      border-left: 5px solid #c69b42;
+      border-radius: 10px;
+      background: #f7f8fb;
+    }
+
+    .schedule-saturday h3 {
+      margin-bottom: 8px;
+    }
+
+    .schedule-saturday ul {
+      margin: 12px 0 0;
+      padding-left: 22px;
+      color: #526078;
+      line-height: 1.9;
+    }
+
     @media (max-width: 850px) {
       .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -151,6 +226,14 @@
 
       .gallery-card img {
         height: 220px;
+      }
+
+      .schedule-block {
+        padding: 18px 14px;
+      }
+
+      .schedule-block h3 {
+        font-size: 20px;
       }
     }
   </style>
@@ -279,6 +362,107 @@
             <p>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</p>
           </article>
         </div>
+
+        <!-- HORARIO SEMANAL -->
+        <div class="schedule-block">
+          <h3>📅 Programación de lunes a viernes</h3>
+          <p class="schedule-intro">
+            Acompáñanos de 5:00 de la mañana a 4:00 de la tarde con espacios
+            de espiritualidad, educación, información, cultura y entretenimiento.
+          </p>
+
+          <div class="schedule-table-wrap">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th>Horario</th>
+                  <th>Programa</th>
+                  <th>Contenido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>5:00 – 5:30 a. m.</td>
+                  <td>Al despertar con Dios</td>
+                  <td>Oración y reflexión para comenzar el día.</td>
+                </tr>
+                <tr>
+                  <td>5:30 – 6:00 a. m.</td>
+                  <td>Meditando la Palabra</td>
+                  <td>Reflexiones y mensajes basados en la Palabra de Dios.</td>
+                </tr>
+                <tr>
+                  <td>6:00 – 7:00 a. m.</td>
+                  <td>Música del recuerdo</td>
+                  <td>Canciones que acompañan y evocan buenos momentos.</td>
+                </tr>
+                <tr>
+                  <td>7:00 – 8:00 a. m.</td>
+                  <td>Buenos días, comunidad</td>
+                  <td>Noticias, mensajes, acontecimientos y novedades de la comunidad.</td>
+                </tr>
+                <tr>
+                  <td>8:00 – 9:00 a. m.</td>
+                  <td>Aula al aire</td>
+                  <td>Lectura, escritura, matemáticas, inglés y experiencias de aprendizaje.</td>
+                </tr>
+                <tr>
+                  <td>9:00 – 10:00 a. m.</td>
+                  <td>Voces estudiantiles</td>
+                  <td>Entrevistas, opiniones, noticias y talentos de nuestros estudiantes.</td>
+                </tr>
+                <tr>
+                  <td>10:00 – 11:00 a. m.</td>
+                  <td>Música, cultura y tradición</td>
+                  <td>Ritmos, expresiones culturales y tradiciones de nuestra región.</td>
+                </tr>
+                <tr>
+                  <td>11:00 a. m. – 12:00 m.</td>
+                  <td>Noticias de nuestra comunidad</td>
+                  <td>Información y acontecimientos de interés comunitario.</td>
+                </tr>
+                <tr>
+                  <td>12:00 – 1:00 p. m.</td>
+                  <td>Música para compartir</td>
+                  <td>Selección musical para acompañar el mediodía.</td>
+                </tr>
+                <tr>
+                  <td>1:00 – 2:00 p. m.</td>
+                  <td>Campo y conocimiento</td>
+                  <td>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</td>
+                </tr>
+                <tr>
+                  <td>2:00 – 3:00 p. m.</td>
+                  <td>Voces de mi tierra</td>
+                  <td>Tradiciones, relatos, cultura, patrimonio y memoria regional.</td>
+                </tr>
+                <tr>
+                  <td>3:00 – 4:00 p. m.</td>
+                  <td>Ideas que transforman</td>
+                  <td>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- PROGRAMACIÓN DEL SÁBADO -->
+          <div class="schedule-saturday">
+            <h3>🎶 Sábados: música y comunidad</h3>
+            <p class="schedule-intro">
+              Desde las 5:00 a. m. hasta las 4:00 p. m., una jornada especial
+              para disfrutar, compartir y apoyar las iniciativas de nuestra comunidad.
+            </p>
+            <ul>
+              <li>Oración y reflexión para iniciar la mañana.</li>
+              <li>Música variada para todos los gustos.</li>
+              <li>Música del recuerdo y grandes clásicos.</li>
+              <li>Complacencias, dedicatorias, mensajes y saludos.</li>
+              <li>Ritmos de nuestra región y música tradicional.</li>
+              <li>Espacios para propagandas y anuncios comunitarios.</li>
+            </ul>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -434,11 +618,13 @@
             <h3>Producción avícola</h3>
             <p>Experiencias de aprendizaje relacionadas con el cuidado y manejo de aves.</p>
           </article>
+
           <article class="program-card">
             <div class="program-icon">🌿</div>
             <h3>Semilleros y cultivos</h3>
             <p>Siembra, cuidado de plantas, reconocimiento del suelo y educación ambiental.</p>
           </article>
+
           <article class="program-card">
             <div class="program-icon">🐟</div>
             <h3>Piscicultura escolar</h3>
