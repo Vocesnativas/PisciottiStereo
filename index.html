@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,9 +8,136 @@
   <meta name="theme-color" content="#08152e">
   <title>Pisciotti Stereo 2.0 | La voz que educa, informa y conecta</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* GALERÍA INSTITUCIONAL */
+    .gallery-section {
+      background: #f4f6fa;
+      padding: 75px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 35px;
+    }
+
+    .gallery-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,.08);
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.14);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card-info {
+      padding: 16px;
+    }
+
+    .gallery-card-info h3 {
+      color: #102447;
+      font-size: 17px;
+      margin: 0 0 7px;
+    }
+
+    .gallery-card-info p {
+      color: #647084;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .gallery-status {
+      text-align: center;
+      color: #526078;
+      padding: 25px 10px;
+    }
+
+    .gallery-error {
+      color: #a33b3b;
+    }
+
+    .gallery-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 25px;
+      color: #647084;
+    }
+
+    .gallery-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.94);
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+    }
+
+    .gallery-lightbox.active {
+      display: flex;
+    }
+
+    .gallery-lightbox img {
+      max-width: 92%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .gallery-close {
+      position: absolute;
+      top: 18px;
+      right: 25px;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 38px;
+      cursor: pointer;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 18px;
+      color: white;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 550px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card img {
+        height: 220px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+
   <!-- ENCABEZADO -->
   <header class="header">
     <div class="container nav-container">
@@ -29,12 +157,14 @@
         <a href="#voces">Voces</a>
         <a href="#podcasts">Podcasts</a>
         <a href="#noticias">Noticias</a>
+        <a href="#galeria">Galería</a>
         <a href="#comunidad">Comunidad</a>
       </nav>
     </div>
   </header>
 
   <main>
+
     <!-- PORTADA PRINCIPAL -->
     <section class="hero" id="inicio">
       <div class="hero-overlay"></div>
@@ -246,6 +376,26 @@
       </div>
     </section>
 
+    <!-- NUEVA GALERÍA INSTITUCIONAL -->
+    <section class="gallery-section" id="galeria">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">NUESTRA HISTORIA EN IMÁGENES</span>
+          <h2>Galería institucional</h2>
+          <p>
+            Conoce las experiencias, proyectos, actividades y talentos
+            de la comunidad educativa de la IED Óscar Pisciotti Numa.
+          </p>
+        </div>
+
+        <div id="galleryStatus" class="gallery-status">
+          Cargando fotografías institucionales...
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
     <!-- PROYECTO DESTACADO: LABORATORIO AGROPECUARIO -->
     <section class="section" id="laboratorio">
       <div class="container">
@@ -315,6 +465,7 @@
         </p>
       </div>
     </section>
+
   </main>
 
   <!-- PIE DE PÁGINA -->
@@ -331,11 +482,194 @@
 
       <small>
         © <span id="currentYear">2026</span> Pisciotti Stereo 2.0.
-        Proyecto educativo y comunitario.
+        Proyecto educativo y comunitario. Todos los derechos reservados.
       </small>
     </div>
   </footer>
 
+  <!-- VISOR DE FOTOGRAFÍAS -->
+  <div class="gallery-lightbox" id="galleryLightbox"
+       role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+    <button class="gallery-close" id="galleryClose"
+            type="button" aria-label="Cerrar fotografía">×</button>
+    <img id="galleryLargeImage" src="" alt="">
+    <p class="gallery-caption" id="galleryCaption"></p>
+  </div>
+
+  <!-- CARGA AUTOMÁTICA DE FOTOGRAFÍAS -->
+  <script>
+    const galleryCategories = [
+      {
+        folder: "01_LECTURA",
+        title: "Lectura y aprendizaje",
+        description: "Experiencias de lectura, escritura y comprensión lectora."
+      },
+      {
+        folder: "02_ACTIVIDADES_PEDAGOGICAS",
+        title: "Actividades pedagógicas",
+        description: "Experiencias de aula y procesos de enseñanza y aprendizaje."
+      },
+      {
+        folder: "03_COMUNIDAD",
+        title: "Comunidad educativa",
+        description: "Encuentros, familias y actividades comunitarias."
+      },
+      {
+        folder: "04_PARTICIPACION_ESTUDIANTIL",
+        title: "Participación estudiantil",
+        description: "Liderazgo, convivencia y participación de los estudiantes."
+      },
+      {
+        folder: "05_LABORATORIO_AGROPECUARIO",
+        title: "Laboratorio Agropecuario",
+        description: "Proyectos productivos, cultivos y experiencias ambientales."
+      },
+      {
+        folder: "06_CI_SON_CANOA",
+        title: "CI Son Canoa",
+        description: "Experiencias culturales, musicales y tradiciones locales."
+      }
+    ];
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    const galleryStatus = document.getElementById("galleryStatus");
+    const lightbox = document.getElementById("galleryLightbox");
+    const largeImage = document.getElementById("galleryLargeImage");
+    const galleryCaption = document.getElementById("galleryCaption");
+    const closeButton = document.getElementById("galleryClose");
+
+    function openGalleryImage(url, title) {
+      largeImage.src = url;
+      largeImage.alt = title;
+      galleryCaption.textContent = title;
+      lightbox.classList.add("active");
+    }
+
+    function closeGalleryImage() {
+      lightbox.classList.remove("active");
+      largeImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closeGalleryImage);
+
+    lightbox.addEventListener("click", function(event) {
+      if (event.target === lightbox) {
+        closeGalleryImage();
+      }
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closeGalleryImage();
+      }
+    });
+
+    async function loadGallery() {
+      let totalPhotos = 0;
+
+      for (const category of galleryCategories) {
+        const card = document.createElement("article");
+        card.className = "gallery-card";
+
+        const info = document.createElement("div");
+        info.className = "gallery-card-info";
+
+        const heading = document.createElement("h3");
+        heading.textContent = category.title;
+
+        const description = document.createElement("p");
+        description.textContent = category.description;
+
+        info.appendChild(heading);
+        info.appendChild(description);
+        card.appendChild(info);
+
+        galleryGrid.appendChild(card);
+
+        try {
+          const apiUrl =
+            "https://api.github.com/repos/vocesnativas/PisciottiStereo/contents/" +
+            encodeURIComponent(category.folder).replace(/%2F/g, "/") +
+            "?ref=main";
+
+          const response = await fetch(apiUrl);
+
+          if (!response.ok) {
+            throw new Error("No se pudo consultar esta carpeta.");
+          }
+
+          const files = await response.json();
+
+          const photos = files.filter(file =>
+            file.type === "file" &&
+            /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+          );
+
+          if (photos.length === 0) {
+            card.remove();
+            continue;
+          }
+
+          totalPhotos += photos.length;
+
+          for (const photo of photos) {
+            const imageCard = document.createElement("article");
+            imageCard.className = "gallery-card";
+
+            const image = document.createElement("img");
+            image.src = photo.download_url;
+            image.alt = category.title;
+            image.loading = "lazy";
+
+            image.addEventListener("click", function() {
+              openGalleryImage(photo.download_url, category.title);
+            });
+
+            const imageInfo = document.createElement("div");
+            imageInfo.className = "gallery-card-info";
+
+            const imageTitle = document.createElement("h3");
+            imageTitle.textContent = category.title;
+
+            const imageDescription = document.createElement("p");
+            imageDescription.textContent = category.description;
+
+            imageInfo.appendChild(imageTitle);
+            imageInfo.appendChild(imageDescription);
+
+            imageCard.appendChild(image);
+            imageCard.appendChild(imageInfo);
+
+            imageCard.addEventListener("click", function() {
+              openGalleryImage(photo.download_url, category.title);
+            });
+
+            galleryGrid.appendChild(imageCard);
+          }
+
+          card.remove();
+
+        } catch (error) {
+          card.remove();
+          console.error("Error cargando " + category.folder, error);
+        }
+      }
+
+      if (totalPhotos > 0) {
+        galleryStatus.textContent =
+          "Explora nuestras " + totalPhotos +
+          " fotografías de la comunidad educativa.";
+      } else {
+        galleryStatus.textContent =
+          "No fue posible cargar las fotografías. Intenta actualizar la página.";
+        galleryStatus.classList.add("gallery-error");
+      }
+    }
+
+    loadGallery();
+  </script>
+
   <script src="script.js"></script>
 </body>
 </html>
+
