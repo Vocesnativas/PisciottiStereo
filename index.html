@@ -252,17 +252,16 @@
         ☰
       </button>
 
-      
-<nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
-  <a href="#inicio">Inicio</a>
-  <a href="#programacion">Programación</a>
-  <a href="#voces">Voces</a>
-  <a href="#podcasts">Podcasts</a>
-  <a href="#noticias">Noticias</a>
-  <a href="#galeria">Galería</a>
-  <a href="#comunidad">Comunidad</a>
-  <a href="#contacto">Contacto</a>
-</nav>
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#programacion">Programación</a>
+        <a href="#voces">Voces</a>
+        <a href="#podcasts">Podcasts</a>
+        <a href="#noticias">Noticias</a>
+        <a href="#galeria">Galería</a>
+        <a href="#comunidad">Comunidad</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
     </div>
   </header>
 
@@ -294,24 +293,31 @@
       </div>
     </section>
 
-    <!-- REPRODUCTOR -->
+    <!-- REPRODUCTOR EN VIVO: FASTCAST4U -->
     <section class="listen-section" id="escuchar">
       <div class="container">
         <div class="player-card">
           <div class="player-icon"><span>♫</span></div>
 
           <div class="player-info">
-            <span class="player-label">NUESTRA TRANSMISIÓN</span>
-            <h2>Escucha Pisciotti Stereo</h2>
-            <p id="playerStatus">Estamos preparando nuestra señal en vivo.</p>
+            <span class="player-label">● TRANSMISIÓN EN VIVO</span>
+            <h2>Escucha Pisciotti Stereo 2.0</h2>
+            <p>Conéctate desde Caño de Palma para Colombia y el mundo.</p>
+            <audio
+              id="radioAudio"
+              controls
+              preload="none"
+              playsinline
+              style="display:block; width:100%; max-width:420px; margin-top:14px;">
+              <source src="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=/1" type="audio/mpeg">
+              Tu navegador no puede reproducir esta transmisión.
+            </audio>
           </div>
-
-          <button id="playButton" class="play-button"
-            aria-label="Reproducir emisora" type="button">▶</button>
         </div>
 
         <p class="player-note">
-          La transmisión estará disponible cuando se conecte el servidor de radio.
+          Pulsa ▶ en el reproductor para escuchar la señal en directo.
+          Si la transmisión está fuera de línea, inténtalo nuevamente más tarde.
         </p>
       </div>
     </section>
