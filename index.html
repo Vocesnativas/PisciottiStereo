@@ -42,6 +42,8 @@
 .schedule-saturday h3{margin-bottom:8px}
 .schedule-saturday ul{margin:12px 0 0;padding-left:22px;color:#526078;line-height:1.9}
 .player-direct-link{display:inline-block;margin-top:14px;color:#c69b42;font-weight:700}
+.program-icon{display:flex;align-items:center;justify-content:center}
+.gallery-card.image-unavailable{display:none}
 @media(max-width:850px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){
 .gallery-grid{grid-template-columns:1fr}
@@ -100,12 +102,10 @@
 <span class="player-label">● TRANSMISIÓN EN VIVO</span>
 <h2>Escucha Pisciotti Stereo 2.0</h2>
 <p>Conéctate desde Caño de Palma para Colombia y el mundo.</p>
-
 <audio id="radioAudio" controls preload="none" playsinline style="display:block;width:100%;max-width:420px;margin-top:14px;">
 <source src="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1" type="audio/mpeg">
 Tu navegador no puede reproducir esta transmisión.
 </audio>
-
 <a class="player-direct-link" href="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1" target="_blank" rel="noopener">
 Escuchar directamente en Pisciotti Stereo
 </a>
@@ -125,7 +125,7 @@ Escuchar directamente en Pisciotti Stereo
 
 <div class="program-grid">
 <article class="program-card"><div class="program-icon">🌅</div><h3>Buenos días, comunidad</h3><p>Noticias, mensajes, acontecimientos y novedades de nuestra comunidad.</p></article>
-<article class="program-card"><div class="program-icon">📚</div><h3>Aula al aire</h3><p>Lectura, escritura, matemáticas, inglés y experiencias de aprendizaje.</p></article>
+<article class="program-card"><div class="program-icon">🎓</div><h3>Aula al aire</h3><p>Lectura, escritura, matemáticas, inglés y experiencias de aprendizaje.</p></article>
 <article class="program-card"><div class="program-icon">🎙️</div><h3>Voces estudiantiles</h3><p>Entrevistas, opiniones, noticias y talentos de nuestros estudiantes.</p></article>
 <article class="program-card"><div class="program-icon">🌿</div><h3>Voces de mi tierra</h3><p>Tradiciones, relatos, cultura, patrimonio y saberes de nuestra región.</p></article>
 <article class="program-card"><div class="program-icon">🌾</div><h3>Campo y conocimiento</h3><p>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</p></article>
