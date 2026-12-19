@@ -150,3 +150,42 @@ if (footerCopyright) {
     `© ${new Date().getFullYear()} Pisciotti Stereo 2.0. Proyecto educativo y comunitario.`;
 
 }
+
+// =====================================
+// REPRODUCTOR DE PISCIOTTI STEREO 2.0
+// =====================================
+const radioAudio = document.getElementById("radioAudio");
+const radioStatus = document.getElementById("radioStatus");
+const radioSignalDot = document.getElementById("radioSignalDot");
+
+if (radioAudio && radioStatus && radioSignalDot) {
+  const setRadioStatus = (message, state = "") => {
+    radioStatus.textContent = message;
+    radioStatus.classList.remove("is-playing", "has-error");
+    radioSignalDot.classList.remove("is-playing", "has-error");
+    if (state) {
+      radioStatus.classList.add(state);
+      radioSignalDot.classList.add(state);
+    }
+  };
+
+  radioAudio.volume = 1;
+  radioAudio.addEventListener("playing", () => {
+    setRadioStatus("Estás escuchando Pisciotti Stereo 2.0 en vivo.", "is-playing");
+  });
+  radioAudio.addEventListener("waiting", () => {
+    setRadioStatus("Conectando con la señal… espera un momento.");
+  });
+  radioAudio.addEventListener("stalled", () => {
+    setRadioStatus("La señal está tardando en llegar. Espera o vuelve a pulsar reproducir.");
+  });
+  radioAudio.addEventListener("pause", () => {
+    if (!radioAudio.ended) setRadioStatus("Transmisión pausada. Pulsa ▶ para continuar.");
+  });
+  radioAudio.addEventListener("error", () => {
+    setRadioStatus("No se pudo conectar. Comprueba tu internet e inténtalo de nuevo con el enlace directo.", "has-error");
+  });
+  radioAudio.addEventListener("ended", () => {
+    setRadioStatus("La transmisión terminó. Vuelve a pulsar reproducir.");
+  });
+}
