@@ -45,7 +45,7 @@
 .program-icon{display:flex;align-items:center;justify-content:center}
 .gallery-card.image-unavailable{display:none}
 
-/* PROGRAMAS INTERACTIVOS */
+/* SEIS PROGRAMAS INTERACTIVOS */
 .program-card.program-clickable{cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
 .program-card.program-clickable:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.13)}
 .program-card.program-clickable:focus-visible{outline:3px solid #c69b42;outline-offset:4px}
@@ -148,6 +148,7 @@ Escuchar directamente en Pisciotti Stereo
 </div>
 
 <div class="program-grid">
+
 <article class="program-card program-clickable" data-program="buenos-dias" tabindex="0" role="button" aria-label="Conocer el programa Buenos días, comunidad">
 <div class="program-icon">🌅</div>
 <h3>Buenos días, comunidad</h3>
@@ -169,9 +170,27 @@ Escuchar directamente en Pisciotti Stereo
 <span class="program-action">CONOCE EL PROGRAMA →</span>
 </article>
 
-<article class="program-card"><div class="program-icon">🌿</div><h3>Voces de mi tierra</h3><p>Tradiciones, relatos, cultura, patrimonio y saberes de nuestra región.</p></article>
-<article class="program-card"><div class="program-icon">🌾</div><h3>Campo y conocimiento</h3><p>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</p></article>
-<article class="program-card"><div class="program-icon">💡</div><h3>Ideas que transforman</h3><p>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</p></article>
+<article class="program-card program-clickable" data-program="tierra" tabindex="0" role="button" aria-label="Conocer el programa Voces de mi tierra">
+<div class="program-icon">🌿</div>
+<h3>Voces de mi tierra</h3>
+<p>Tradiciones, relatos, cultura, patrimonio y saberes de nuestra región.</p>
+<span class="program-action">CONOCE EL PROGRAMA →</span>
+</article>
+
+<article class="program-card program-clickable" data-program="campo" tabindex="0" role="button" aria-label="Conocer el programa Campo y conocimiento">
+<div class="program-icon">🌾</div>
+<h3>Campo y conocimiento</h3>
+<p>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</p>
+<span class="program-action">CONOCE EL PROGRAMA →</span>
+</article>
+
+<article class="program-card program-clickable" data-program="ideas" tabindex="0" role="button" aria-label="Conocer el programa Ideas que transforman">
+<div class="program-icon">💡</div>
+<h3>Ideas que transforman</h3>
+<p>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</p>
+<span class="program-action">CONOCE EL PROGRAMA →</span>
+</article>
+
 </div>
 
 <div class="schedule-block">
@@ -320,7 +339,7 @@ Escuchar directamente en Pisciotti Stereo
 </div>
 </footer>
 
-<!-- VENTANA INTERACTIVA DE LOS PROGRAMAS -->
+<!-- VENTANA INTERACTIVA DE LOS SEIS PROGRAMAS -->
 <div class="program-modal" id="programModal" role="dialog" aria-modal="true" aria-labelledby="programModalTitle">
 <div class="program-modal-box">
 <button class="program-modal-close" id="programModalClose" type="button" aria-label="Cerrar ventana">×</button>
@@ -346,7 +365,7 @@ Escuchar directamente en Pisciotti Stereo
 <script>
 "use strict";
 
-/* INFORMACIÓN DE LOS TRES PROGRAMAS */
+/* INFORMACIÓN DE LOS SEIS PROGRAMAS */
 const programInformation = {
   "buenos-dias": {
     icon: "🌅",
@@ -362,6 +381,7 @@ const programInformation = {
     ],
     schedule: "HORARIO: LUNES A VIERNES · 7:00 A. M. – 8:00 A. M."
   },
+
   "aula": {
     icon: "🎓",
     title: "Aula al aire",
@@ -376,6 +396,7 @@ const programInformation = {
     ],
     schedule: "HORARIO: LUNES A VIERNES · 8:00 A. M. – 9:00 A. M."
   },
+
   "voces": {
     icon: "🎙️",
     title: "Voces estudiantiles",
@@ -389,6 +410,51 @@ const programInformation = {
       "Relatos, recomendaciones y producciones estudiantiles."
     ],
     schedule: "HORARIO: LUNES A VIERNES · 9:00 A. M. – 10:00 A. M."
+  },
+
+  "tierra": {
+    icon: "🌿",
+    title: "Voces de mi tierra",
+    description: "Un recorrido sonoro por la historia, las costumbres, los personajes y las tradiciones que dan identidad a Caño de Palma y a nuestra región.",
+    purpose: "Rescatar, valorar y difundir la memoria cultural y los saberes de nuestros mayores y de la comunidad.",
+    topics: [
+      "Relatos, mitos, leyendas y cuentos de la región.",
+      "Tradiciones, fiestas y celebraciones populares.",
+      "Música, danzas y expresiones culturales del territorio.",
+      "Entrevistas a portadores de saberes y personajes locales.",
+      "Historia, patrimonio e identidad de nuestra comunidad."
+    ],
+    schedule: "HORARIO: LUNES A VIERNES · 2:00 P. M. – 3:00 P. M."
+  },
+
+  "campo": {
+    icon: "🌾",
+    title: "Campo y conocimiento",
+    description: "Un espacio para descubrir el mundo agropecuario, aprender del campo y compartir experiencias sobre producción, ambiente y sostenibilidad.",
+    purpose: "Fortalecer la cultura ambiental y agropecuaria mediante la divulgación de conocimientos, experiencias escolares y saberes campesinos.",
+    topics: [
+      "Cultivos, huertas escolares y semilleros.",
+      "Cuidado de animales y producción agropecuaria.",
+      "Piscicultura y aprovechamiento responsable del agua.",
+      "Protección del suelo, biodiversidad y medioambiente.",
+      "Emprendimientos rurales e innovación en el campo."
+    ],
+    schedule: "HORARIO: LUNES A VIERNES · 1:00 P. M. – 2:00 P. M."
+  },
+
+  "ideas": {
+    icon: "💡",
+    title: "Ideas que transforman",
+    description: "Un espacio para imaginar, crear y compartir proyectos que aportan soluciones a las necesidades de la escuela y la comunidad.",
+    purpose: "Estimular la creatividad, el pensamiento crítico, la investigación y la capacidad de proponer soluciones a situaciones del entorno.",
+    topics: [
+      "Inventos, creatividad y proyectos escolares.",
+      "Experimentos y curiosidades científicas.",
+      "Tecnología y herramientas digitales para aprender.",
+      "Emprendimiento e iniciativas juveniles.",
+      "Soluciones innovadoras para mejorar la comunidad."
+    ],
+    schedule: "HORARIO: LUNES A VIERNES · 3:00 P. M. – 4:00 P. M."
   }
 };
 
