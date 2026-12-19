@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -105,6 +104,23 @@
 .button-pop{animation:buttonPop .3s ease}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 
+/* NOTICIAS INTERACTIVAS */
+.news-card{cursor:pointer;transition:transform .25s,box-shadow .25s}
+.news-card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.news-card:focus-visible{outline:3px solid #c69b42;outline-offset:4px}
+.news-card .news-open-hint{display:inline-block;margin-top:12px;color:#a77d2c;font-size:12px;font-weight:800}
+.news-modal{display:none;position:fixed;inset:0;z-index:10001;background:rgba(3,12,29,.86);padding:18px;align-items:center;justify-content:center}
+.news-modal.active{display:flex;animation:fadeIn .25s ease}
+.news-modal-box{position:relative;background:#fff;width:100%;max-width:760px;max-height:90vh;overflow-y:auto;border-radius:18px;padding:32px;box-shadow:0 15px 50px rgba(0,0,0,.3);animation:modalUp .3s ease}
+.news-modal-close{position:absolute;top:12px;right:15px;border:0;background:#f0f2f6;color:#102447;width:38px;height:38px;border-radius:50%;font-size:27px;cursor:pointer}
+.news-modal-close:hover{background:#c69b42}
+.news-modal-kicker{display:block;color:#a77d2c;font-size:12px;font-weight:800;letter-spacing:1.3px;margin:0 45px 8px 0}
+.news-modal-box h2{color:#102447;font-size:27px;margin:8px 45px 14px 0}
+.news-modal-box p{color:#596579;line-height:1.75}
+.news-modal-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.news-modal-gallery img{width:100%;height:170px;object-fit:cover;border-radius:10px;background:#edf0f5}
+.news-modal-status{font-size:13px;color:#647084;margin-top:12px}
+.news-modal-close-link{display:inline-block;margin-top:22px;padding:12px 19px;border-radius:8px;background:#102447;color:#fff;text-decoration:none;font-weight:700;cursor:pointer;border:0}
 @media(max-width:850px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){
 .gallery-grid{grid-template-columns:1fr}
@@ -118,6 +134,10 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .floating-action{width:46px;height:46px;font-size:19px}
 .contact-extra-actions{flex-direction:column;align-items:stretch}
 .contact-extra-actions .dynamic-action{width:100%}
+.news-modal-box{padding:27px 18px}
+.news-modal-box h2{font-size:22px}
+.news-modal-gallery{grid-template-columns:1fr}
+.news-modal-gallery img{height:210px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -228,12 +248,10 @@ Tu navegador no puede reproducir esta transmisión.
 <div class="schedule-block">
 <h3>📅 Programación de lunes a viernes</h3>
 <p class="schedule-intro">Acompáñanos de 5:00 de la mañana a 4:00 de la tarde con espacios de espiritualidad, educación, información, cultura y entretenimiento.</p>
-
 <button class="schedule-toggle" id="scheduleToggle" type="button" aria-expanded="true" aria-controls="scheduleContent">
 <span id="scheduleToggleIcon">📅</span>
 <span id="scheduleToggleText">OCULTAR PROGRAMACIÓN</span>
 </button>
-
 <div class="schedule-content" id="scheduleContent">
 <div class="schedule-table-wrap">
 <table class="schedule-table">
@@ -311,9 +329,36 @@ Tu navegador no puede reproducir esta transmisión.
 <p>Conoce las actividades, proyectos, eventos y acontecimientos de nuestra comunidad educativa.</p>
 </div>
 <div class="news-grid">
-<article class="news-card"><div class="news-icon">🏫</div><div class="news-content"><span>VIDA INSTITUCIONAL</span><h3>Noticias de nuestra institución</h3><p>Compartimos jornadas escolares, encuentros, experiencias académicas y actividades que construyen nuestra comunidad educativa.</p><small>IED ÓSCAR PISCIOTTI NUMA</small></div></article>
-<article class="news-card"><div class="news-icon">🌱</div><div class="news-content"><span>PROYECTOS ESCOLARES</span><h3>Aprendemos haciendo</h3><p>Conoce nuestros proyectos pedagógicos, ambientales y agropecuarios, donde los estudiantes aprenden mediante la práctica.</p><small>INNOVACIÓN Y APRENDIZAJE</small></div></article>
-<article class="news-card"><div class="news-icon">🎭</div><div class="news-content"><span>CULTURA Y COMUNIDAD</span><h3>La voz de nuestro territorio</h3><p>Celebramos nuestras tradiciones, expresiones culturales, encuentros comunitarios y talentos estudiantiles.</p><small>IDENTIDAD Y PATRIMONIO</small></div></article>
+<article class="news-card" data-news="institucion" tabindex="0" role="button" aria-label="Abrir noticia: Noticias de nuestra institución">
+<div class="news-icon">🏫</div>
+<div class="news-content">
+<span>VIDA INSTITUCIONAL</span>
+<h3>Noticias de nuestra institución</h3>
+<p>Compartimos jornadas escolares, encuentros, experiencias académicas y actividades que construyen nuestra comunidad educativa.</p>
+<small>IED ÓSCAR PISCIOTTI NUMA</small>
+<span class="news-open-hint">LEER NOTICIA →</span>
+</div>
+</article>
+<article class="news-card" data-news="proyectos" tabindex="0" role="button" aria-label="Abrir noticia: Aprendemos haciendo">
+<div class="news-icon">🌱</div>
+<div class="news-content">
+<span>PROYECTOS ESCOLARES</span>
+<h3>Aprendemos haciendo</h3>
+<p>Conoce nuestros proyectos pedagógicos, ambientales y agropecuarios, donde los estudiantes aprenden mediante la práctica.</p>
+<small>INNOVACIÓN Y APRENDIZAJE</small>
+<span class="news-open-hint">LEER NOTICIA →</span>
+</div>
+</article>
+<article class="news-card" data-news="cultura" tabindex="0" role="button" aria-label="Abrir noticia: La voz de nuestro territorio">
+<div class="news-icon">🎭</div>
+<div class="news-content">
+<span>CULTURA Y COMUNIDAD</span>
+<h3>La voz de nuestro territorio</h3>
+<p>Celebramos nuestras tradiciones, expresiones culturales, encuentros comunitarios y talentos estudiantiles.</p>
+<small>IDENTIDAD Y PATRIMONIO</small>
+<span class="news-open-hint">LEER NOTICIA →</span>
+</div>
+</article>
 </div>
 </div>
 </section>
@@ -361,12 +406,10 @@ Tu navegador no puede reproducir esta transmisión.
 <h2>¿Tienes algo que contar?</h2>
 <p>Invitamos a estudiantes, docentes, familias y habitantes de nuestra comunidad a participar en Pisciotti Stereo 2.0. Envíanos tus saludos, propuestas, noticias y mensajes.</p>
 </div>
-
 <div class="contact-buttons">
 <a class="btn-primary" href="mailto:pisciottistereo@outlook.com">✉️ ESCRIBIR POR CORREO</a>
 <button class="btn-secondary" type="button" disabled title="Próximamente habilitaremos WhatsApp">📱 WHATSAPP PRÓXIMAMENTE</button>
 </div>
-
 <div class="contact-extra-actions">
 <a class="dynamic-action" id="songRequestButton" href="mailto:pisciottistereo@outlook.com?subject=Solicitud%20musical">
 <span class="action-icon">🎵</span> PEDIR UNA CANCIÓN
@@ -424,6 +467,19 @@ Tu navegador no puede reproducir esta transmisión.
 <div class="program-modal-schedule" id="programModalSchedule"></div>
 <a href="#escuchar" class="program-modal-listen" id="programModalListen">🎧 ESCUCHAR LA EMISORA</a>
 <a href="mailto:pisciottistereo@outlook.com" class="program-modal-participate" id="programModalParticipate">✉️ PARTICIPA EN ESTE PROGRAMA</a>
+</div>
+</div>
+
+<!-- VENTANA INTERACTIVA DE NOTICIAS ESCOLARES -->
+<div class="news-modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+<div class="news-modal-box">
+<button class="news-modal-close" id="newsModalClose" type="button" aria-label="Cerrar noticia">×</button>
+<span class="news-modal-kicker" id="newsModalKicker">ACTUALIDAD INSTITUCIONAL</span>
+<h2 id="newsModalTitle"></h2>
+<p id="newsModalDescription"></p>
+<div class="news-modal-gallery" id="newsModalGallery"></div>
+<p class="news-modal-status" id="newsModalStatus" aria-live="polite"></p>
+<button class="news-modal-close-link" id="newsModalCloseLink" type="button">CERRAR NOTICIA</button>
 </div>
 </div>
 
@@ -545,6 +601,122 @@ if(event.target===programModal)closeProgram();
 });
 programModalListen.addEventListener("click",closeProgram);
 
+/* NOTICIAS ESCOLARES INTERACTIVAS */
+const newsInformation={
+institucion:{
+kicker:"VIDA INSTITUCIONAL",
+title:"Noticias de nuestra institución",
+description:"La vida institucional se construye con las experiencias de estudiantes, docentes, familias y demás integrantes de la comunidad educativa. En este espacio compartiremos jornadas escolares, encuentros, actividades académicas y acontecimientos de la IED Óscar Pisciotti Numa.",
+folder:"03_COMUNIDAD"
+},
+proyectos:{
+kicker:"PROYECTOS ESCOLARES",
+title:"Aprendemos haciendo",
+description:"Nuestros proyectos pedagógicos, ambientales y agropecuarios permiten aprender mediante la observación, la práctica y el trabajo colaborativo. Aquí compartiremos experiencias de cultivos, semilleros, producción avícola, piscicultura y otras iniciativas escolares.",
+folder:"05_LABORATORIO_AGROPECUARIO"
+},
+cultura:{
+kicker:"CULTURA Y COMUNIDAD",
+title:"La voz de nuestro territorio",
+description:"La identidad de nuestro territorio vive en sus relatos, tradiciones, expresiones artísticas, música y saberes comunitarios. Este espacio reunirá experiencias culturales, encuentros y talentos de nuestra comunidad educativa.",
+folder:"06_CI_SON_CANOA"
+}
+};
+
+const newsModal=document.getElementById("newsModal");
+const newsModalClose=document.getElementById("newsModalClose");
+const newsModalCloseLink=document.getElementById("newsModalCloseLink");
+const newsModalKicker=document.getElementById("newsModalKicker");
+const newsModalTitle=document.getElementById("newsModalTitle");
+const newsModalDescription=document.getElementById("newsModalDescription");
+const newsModalGallery=document.getElementById("newsModalGallery");
+const newsModalStatus=document.getElementById("newsModalStatus");
+
+async function openNews(newsId){
+const news=newsInformation[newsId];
+if(!news)return;
+
+newsModalKicker.textContent=news.kicker;
+newsModalTitle.textContent=news.title;
+newsModalDescription.textContent=news.description;
+newsModalGallery.innerHTML="";
+newsModalStatus.textContent="Buscando fotografías de esta sección...";
+newsModal.classList.add("active");
+document.body.style.overflow="hidden";
+newsModalClose.focus();
+
+try{
+const response=await fetch("https://api.github.com/repos/vocesnativas/PisciottiStereo/git/trees/main?recursive=1",{
+headers:{"Accept":"application/vnd.github+json"},
+cache:"no-store"
+});
+
+if(!response.ok)throw new Error("No se pudo consultar la galería.");
+
+const data=await response.json();
+
+const photos=(data.tree||[]).filter(function(file){
+return file.type==="blob"&&
+file.path.startsWith(news.folder+"/")&&
+/\\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
+}).sort(function(a,b){
+return a.path.localeCompare(b.path,"es",{numeric:true,sensitivity:"base"});
+}).slice(0,3);
+
+if(!photos.length){
+newsModalStatus.textContent="Todavía no hay fotografías disponibles para esta noticia.";
+return;
+}
+
+photos.forEach(function(photo,index){
+const image=document.createElement("img");
+
+image.src="https://raw.githubusercontent.com/vocesnativas/PisciottiStereo/main/"+
+photo.path.split("/").map(encodeURIComponent).join("/");
+
+image.alt=news.title+" - fotografía "+(index+1);
+image.loading="lazy";
+
+image.addEventListener("error",function(){
+image.remove();
+});
+
+newsModalGallery.appendChild(image);
+});
+
+newsModalStatus.textContent="Fotografías de la sección: "+news.title+".";
+
+}catch(error){
+console.error("Error cargando fotografías de la noticia:",error);
+newsModalStatus.textContent="No fue posible cargar las fotografías. Puedes intentarlo nuevamente más tarde.";
+}
+}
+
+function closeNews(){
+newsModal.classList.remove("active");
+document.body.style.overflow="";
+}
+
+document.querySelectorAll(".news-card[data-news]").forEach(function(card){
+card.addEventListener("click",function(){
+openNews(card.dataset.news);
+});
+
+card.addEventListener("keydown",function(event){
+if(event.key==="Enter"||event.key===" "){
+event.preventDefault();
+openNews(card.dataset.news);
+}
+});
+});
+
+newsModalClose.addEventListener("click",closeNews);
+newsModalCloseLink.addEventListener("click",closeNews);
+
+newsModal.addEventListener("click",function(event){
+if(event.target===newsModal)closeNews();
+});
+
 /* GALERÍA INSTITUCIONAL */
 const galleryCategories=[
 {folder:"01_LECTURA",title:"Lectura y aprendizaje",description:"Experiencias de lectura, escritura y comprensión lectora."},
@@ -576,6 +748,7 @@ largeImage.alt="";
 }
 
 closeButton.addEventListener("click",closeGalleryImage);
+
 lightbox.addEventListener("click",function(event){
 if(event.target===lightbox)closeGalleryImage();
 });
@@ -587,11 +760,16 @@ galleryContainer.innerHTML="";
 
 try{
 const apiUrl="https://api.github.com/repos/vocesnativas/PisciottiStereo/git/trees/main?recursive=1";
-const response=await fetch(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
+
+const response=await fetch(apiUrl,{
+headers:{"Accept":"application/vnd.github+json"},
+cache:"no-store"
+});
 
 if(!response.ok)throw new Error("GitHub respondió con el código "+response.status);
 
 const data=await response.json();
+
 if(!Array.isArray(data.tree))throw new Error("GitHub no devolvió el listado de archivos.");
 if(data.truncated)throw new Error("El listado de archivos de GitHub llegó incompleto.");
 
@@ -599,8 +777,11 @@ let totalPhotos=0;
 let loadedCategories=0;
 
 for(const category of galleryCategories){
+
 const photos=data.tree.filter(function(file){
-return file.type==="blob"&&file.path.startsWith(category.folder+"/")&&/\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
+return file.type==="blob"&&
+file.path.startsWith(category.folder+"/")&&
+/\\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
 });
 
 if(photos.length===0)continue;
@@ -629,6 +810,7 @@ const categoryGrid=document.createElement("div");
 categoryGrid.className="gallery-grid";
 
 for(const photo of photos){
+
 const imageUrl="https://raw.githubusercontent.com/vocesnativas/PisciottiStereo/main/"+
 photo.path.split("/").map(encodeURIComponent).join("/");
 
@@ -663,7 +845,10 @@ imageInfo.appendChild(imageDescription);
 imageCard.appendChild(image);
 imageCard.appendChild(imageInfo);
 
-imageCard.addEventListener("click",function(){openGalleryImage(imageUrl,category.title)});
+imageCard.addEventListener("click",function(){
+openGalleryImage(imageUrl,category.title);
+});
+
 imageCard.addEventListener("keydown",function(event){
 if(event.key==="Enter"||event.key===" "){
 event.preventDefault();
@@ -714,22 +899,28 @@ window.scrollTo({top:0,behavior:"smooth"});
 
 /* SOLICITUD DE PARTICIPACIÓN EN DIRECTO: NO ABRE EL MICRÓFONO AUTOMÁTICAMENTE */
 const liveStudentParticipation=document.getElementById("liveStudentParticipation");
+
 if(liveStudentParticipation){
-  const liveSubject="Solicitud para participar en directo - Voces estudiantiles";
-  const liveBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
-  "Quiero solicitar un espacio para participar en directo en el programa Voces estudiantiles.\n\n"+
-  "Nombre del estudiante: \n"+
-  "Grado y sede: \n"+
-  "Tema o propuesta: \n"+
-  "Docente o adulto responsable que acompaña: \n"+
-  "Disponibilidad: \n\n"+
-  "Entiendo que la participación al aire debe ser coordinada previamente con el equipo de la emisora.";
-  liveStudentParticipation.href="mailto:pisciottistereo@outlook.com?subject="+encodeURIComponent(liveSubject)+"&body="+encodeURIComponent(liveBody);
+const liveSubject="Solicitud para participar en directo - Voces estudiantiles";
+
+const liveBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
+"Quiero solicitar un espacio para participar en directo en el programa Voces estudiantiles.\n\n"+
+"Nombre del estudiante: \n"+
+"Grado y sede: \n"+
+"Tema o propuesta: \n"+
+"Docente o adulto responsable que acompaña: \n"+
+"Disponibilidad: \n\n"+
+"Entiendo que la participación al aire debe ser coordinada previamente con el equipo de la emisora.";
+
+liveStudentParticipation.href="mailto:pisciottistereo@outlook.com?subject="+
+encodeURIComponent(liveSubject)+"&body="+encodeURIComponent(liveBody);
 }
 
 /* CORREO PERSONALIZADO PARA SOLICITUDES MUSICALES */
 const songRequestButton=document.getElementById("songRequestButton");
+
 const songSubject="Solicitud musical - Pisciotti Stereo 2.0";
+
 const songBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
 "Quiero solicitar una canción.\n\n"+
 "Nombre de la canción:\n"+
@@ -739,11 +930,14 @@ const songBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
 "Persona a quien va dirigida:\n\n"+
 "Gracias por tener en cuenta mi solicitud.";
 
-songRequestButton.href="mailto:pisciottistereo@outlook.com?subject="+encodeURIComponent(songSubject)+"&body="+encodeURIComponent(songBody);
+songRequestButton.href="mailto:pisciottistereo@outlook.com?subject="+
+encodeURIComponent(songSubject)+"&body="+encodeURIComponent(songBody);
 
 /* CORREO PERSONALIZADO PARA SALUDOS */
 const greetingButton=document.getElementById("greetingButton");
+
 const greetingSubject="Saludo para Pisciotti Stereo 2.0";
+
 const greetingBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
 "Quiero enviar el siguiente saludo:\n\n"+
 "Nombre de quien envía el saludo:\n"+
@@ -751,7 +945,8 @@ const greetingBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
 "Persona o comunidad destinataria:\n\n"+
 "Gracias por compartir mi mensaje.";
 
-greetingButton.href="mailto:pisciottistereo@outlook.com?subject="+encodeURIComponent(greetingSubject)+"&body="+encodeURIComponent(greetingBody);
+greetingButton.href="mailto:pisciottistereo@outlook.com?subject="+
+encodeURIComponent(greetingSubject)+"&body="+encodeURIComponent(greetingBody);
 
 /* EFECTO DE RESPUESTA EN LOS BOTONES */
 document.querySelectorAll(".dynamic-action,.schedule-toggle,.floating-action").forEach(function(button){
@@ -770,6 +965,7 @@ document.addEventListener("keydown",function(event){
 if(event.key==="Escape"){
 closeProgram();
 closeGalleryImage();
+closeNews();
 }
 });
 
