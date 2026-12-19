@@ -2,911 +2,412 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pisciotti Stereo 2.0: la voz que educa, informa y conecta desde Caño de Palma, El Banco, Magdalena.">
-  <meta name="theme-color" content="#08152e">
-  <title>Pisciotti Stereo 2.0 | La voz que educa, informa y conecta</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pisciotti Stereo 2.0: la voz que educa, informa y conecta desde Caño de Palma, El Banco, Magdalena.">
+<meta name="theme-color" content="#08152e">
+<title>Pisciotti Stereo 2.0 | La voz que educa, informa y conecta</title>
+<link rel="stylesheet" href="style.css">
 
-  <style>
-    .gallery-section {
-      background: #f4f6fa;
-      padding: 75px 0;
-    }
-
-    .gallery-category {
-      margin-top: 45px;
-    }
-
-    .gallery-category-heading {
-      border-left: 5px solid #c69b42;
-      padding: 8px 18px;
-      margin-bottom: 22px;
-    }
-
-    .gallery-category-heading h3 {
-      color: #102447;
-      font-size: 23px;
-      margin: 0 0 7px;
-    }
-
-    .gallery-category-heading p {
-      color: #647084;
-      margin: 0;
-      font-size: 14px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .gallery-card {
-      background: #fff;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 5px 20px rgba(0,0,0,.08);
-      cursor: pointer;
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-
-    .gallery-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(0,0,0,.14);
-    }
-
-    .gallery-card img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-card-info {
-      padding: 16px;
-    }
-
-    .gallery-card-info h3 {
-      color: #102447;
-      font-size: 17px;
-      margin: 0 0 7px;
-    }
-
-    .gallery-card-info p {
-      color: #647084;
-      font-size: 13px;
-      margin: 0;
-    }
-
-    .gallery-status {
-      text-align: center;
-      color: #526078;
-      padding: 25px 10px;
-    }
-
-    .gallery-error {
-      color: #a33b3b;
-    }
-
-    .gallery-empty {
-      color: #647084;
-      padding: 15px;
-      font-size: 14px;
-    }
-
-    .gallery-lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(0,0,0,.94);
-      justify-content: center;
-      align-items: center;
-      padding: 25px;
-    }
-
-    .gallery-lightbox.active {
-      display: flex;
-    }
-
-    .gallery-lightbox img {
-      max-width: 92%;
-      max-height: 82vh;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
-    .gallery-close {
-      position: absolute;
-      top: 18px;
-      right: 25px;
-      background: transparent;
-      border: none;
-      color: white;
-      font-size: 38px;
-      cursor: pointer;
-    }
-
-    .gallery-caption {
-      position: absolute;
-      bottom: 18px;
-      color: white;
-      text-align: center;
-      font-size: 14px;
-    }
-
-    .schedule-block {
-      margin-top: 48px;
-      background: #fff;
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 5px 22px rgba(0,0,0,.07);
-    }
-
-    .schedule-block h3 {
-      color: #102447;
-      font-size: 23px;
-      margin: 0 0 8px;
-    }
-
-    .schedule-intro {
-      color: #647084;
-      margin: 0 0 20px;
-      line-height: 1.6;
-    }
-
-    .schedule-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    .schedule-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 560px;
-    }
-
-    .schedule-table th,
-    .schedule-table td {
-      padding: 13px 15px;
-      text-align: left;
-      border-bottom: 1px solid #e7ebf1;
-      vertical-align: top;
-    }
-
-    .schedule-table th {
-      background: #102447;
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .schedule-table td:first-child {
-      color: #9a742b;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .schedule-table tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .schedule-saturday {
-      margin-top: 30px;
-      padding: 23px;
-      border-left: 5px solid #c69b42;
-      border-radius: 10px;
-      background: #f7f8fb;
-    }
-
-    .schedule-saturday h3 {
-      margin-bottom: 8px;
-    }
-
-    .schedule-saturday ul {
-      margin: 12px 0 0;
-      padding-left: 22px;
-      color: #526078;
-      line-height: 1.9;
-    }
-
-    @media (max-width: 850px) {
-      .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 550px) {
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .gallery-card img {
-        height: 220px;
-      }
-
-      .schedule-block {
-        padding: 18px 14px;
-      }
-
-      .schedule-block h3 {
-        font-size: 20px;
-      }
-    }
-  </style>
+<style>
+.gallery-section{background:#f4f6fa;padding:75px 0}
+.gallery-category{margin-top:45px}
+.gallery-category-heading{border-left:5px solid #c69b42;padding:8px 18px;margin-bottom:22px}
+.gallery-category-heading h3{color:#102447;font-size:23px;margin:0 0 7px}
+.gallery-category-heading p{color:#647084;margin:0;font-size:14px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.gallery-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.08);cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.gallery-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.14)}
+.gallery-card img{width:100%;height:230px;object-fit:cover;display:block}
+.gallery-card-info{padding:16px}
+.gallery-card-info h3{color:#102447;font-size:17px;margin:0 0 7px}
+.gallery-card-info p{color:#647084;font-size:13px;margin:0}
+.gallery-status{text-align:center;color:#526078;padding:25px 10px}
+.gallery-error{color:#a33b3b}
+.gallery-lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);justify-content:center;align-items:center;padding:25px}
+.gallery-lightbox.active{display:flex}
+.gallery-lightbox img{max-width:92%;max-height:82vh;object-fit:contain;border-radius:8px}
+.gallery-close{position:absolute;top:18px;right:25px;background:transparent;border:none;color:white;font-size:38px;cursor:pointer}
+.gallery-caption{position:absolute;bottom:18px;color:white;text-align:center;font-size:14px}
+.schedule-block{margin-top:48px;background:#fff;border-radius:16px;padding:28px;box-shadow:0 5px 22px rgba(0,0,0,.07)}
+.schedule-block h3{color:#102447;font-size:23px;margin:0 0 8px}
+.schedule-intro{color:#647084;margin:0 0 20px;line-height:1.6}
+.schedule-table-wrap{width:100%;overflow-x:auto}
+.schedule-table{width:100%;border-collapse:collapse;min-width:560px}
+.schedule-table th,.schedule-table td{padding:13px 15px;text-align:left;border-bottom:1px solid #e7ebf1;vertical-align:top}
+.schedule-table th{background:#102447;color:#fff;font-weight:700}
+.schedule-table td:first-child{color:#9a742b;font-weight:700;white-space:nowrap}
+.schedule-table tr:last-child td{border-bottom:0}
+.schedule-saturday{margin-top:30px;padding:23px;border-left:5px solid #c69b42;border-radius:10px;background:#f7f8fb}
+.schedule-saturday h3{margin-bottom:8px}
+.schedule-saturday ul{margin:12px 0 0;padding-left:22px;color:#526078;line-height:1.9}
+.player-direct-link{display:inline-block;margin-top:14px;color:#c69b42;font-weight:700}
+@media(max-width:850px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){
+.gallery-grid{grid-template-columns:1fr}
+.gallery-card img{height:220px}
+.schedule-block{padding:18px 14px}
+.schedule-block h3{font-size:20px}
+}
+</style>
 </head>
 
 <body>
 
-  <!-- ENCABEZADO -->
-  <header class="header">
-    <div class="container nav-container">
-      <a href="#inicio" class="brand" aria-label="Pisciotti Stereo 2.0, inicio">
-        <span class="brand-icon">📻</span>
-        <span class="brand-name">PISCIOTTI<strong>STEREO 2.0</strong></span>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
-        ☰
-      </button>
-
-      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
-        <a href="#inicio">Inicio</a>
-        <a href="#programacion">Programación</a>
-        <a href="#voces">Voces</a>
-        <a href="#podcasts">Podcasts</a>
-        <a href="#noticias">Noticias</a>
-        <a href="#galeria">Galería</a>
-        <a href="#comunidad">Comunidad</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- PORTADA PRINCIPAL -->
-    <section class="hero" id="inicio">
-      <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <span class="hero-label">● EMISORA EDUCATIVA Y COMUNITARIA</span>
-        <p class="hero-location">CAÑO DE PALMA · EL BANCO · MAGDALENA</p>
-
-        <h1>PISCIOTTI <span>STEREO 2.0</span></h1>
-        <div class="gold-line"></div>
-
-        <p class="hero-slogan">La voz que educa, informa y conecta.</p>
-        <p class="hero-description">
-          Un espacio donde la educación, la cultura, la creatividad
-          y las voces de nuestra comunidad se encuentran.
-        </p>
-
-        <a href="#escuchar" class="btn-primary">🎧 ESCUCHAR EMISORA</a>
-      </div>
-
-      <div class="hero-bottom">
-        <span>EDUCACIÓN</span><span>·</span>
-        <span>CULTURA</span><span>·</span>
-        <span>COMUNIDAD</span>
-      </div>
-    </section>
-
-    <!-- REPRODUCTOR EN VIVO: FASTCAST4U -->
-    <section class="listen-section" id="escuchar">
-      <div class="container">
-        <div class="player-card">
-          <div class="player-icon"><span>♫</span></div>
-
-          <div class="player-info">
-            <span class="player-label">● TRANSMISIÓN EN VIVO</span>
-            <h2>Escucha Pisciotti Stereo 2.0</h2>
-            <p>Conéctate desde Caño de Palma para Colombia y el mundo.</p>
-            <audio
-              id="radioAudio"
-              controls
-              preload="none"
-              playsinline
-              style="display:block; width:100%; max-width:420px; margin-top:14px;">
-              <source src="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=/1" type="audio/mpeg">
-              Tu navegador no puede reproducir esta transmisión.
-            </audio>
-          </div>
-        </div>
-
-        <p class="player-note">
-          Pulsa ▶ en el reproductor para escuchar la señal en directo.
-          Si la transmisión está fuera de línea, inténtalo nuevamente más tarde.
-        </p>
-      </div>
-    </section>
-
-    <!-- PROGRAMACIÓN -->
-    <section class="section" id="programacion">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">LO QUE TENEMOS PARA TI</span>
-          <h2>Nuestra programación</h2>
-          <p>Contenidos que informan, enseñan, entretienen y fortalecen nuestra identidad.</p>
-        </div>
-
-        <div class="program-grid">
-          <article class="program-card">
-            <div class="program-icon">🌅</div>
-            <h3>Buenos días, comunidad</h3>
-            <p>Noticias, mensajes, acontecimientos y novedades de nuestra comunidad.</p>
-          </article>
-
-          <article class="program-card">
-            <div class="program-icon">📚</div>
-            <h3>Aula al aire</h3>
-            <p>Lectura, escritura, matemáticas, inglés y experiencias de aprendizaje.</p>
-          </article>
-
-          <article class="program-card">
-            <div class="program-icon">🎙️</div>
-            <h3>Voces estudiantiles</h3>
-            <p>Entrevistas, opiniones, noticias y talentos de nuestros estudiantes.</p>
-          </article>
-
-          <article class="program-card">
-            <div class="program-icon">🌿</div>
-            <h3>Voces de mi tierra</h3>
-            <p>Tradiciones, relatos, cultura, patrimonio y memoria de nuestra región.</p>
-          </article>
-
-          <article class="program-card">
-            <div class="program-icon">🌾</div>
-            <h3>Campo y conocimiento</h3>
-            <p>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</p>
-          </article>
-
-          <article class="program-card">
-            <div class="program-icon">💡</div>
-            <h3>Ideas que transforman</h3>
-            <p>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</p>
-          </article>
-        </div>
-
-        <!-- HORARIO SEMANAL -->
-        <div class="schedule-block">
-          <h3>📅 Programación de lunes a viernes</h3>
-          <p class="schedule-intro">
-            Acompáñanos de 5:00 de la mañana a 4:00 de la tarde con espacios
-            de espiritualidad, educación, información, cultura y entretenimiento.
-          </p>
-
-          <div class="schedule-table-wrap">
-            <table class="schedule-table">
-              <thead>
-                <tr>
-                  <th>Horario</th>
-                  <th>Programa</th>
-                  <th>Contenido</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>5:00 – 5:30 a. m.</td>
-                  <td>Al despertar con Dios</td>
-                  <td>Oración y reflexión para comenzar el día.</td>
-                </tr>
-                <tr>
-                  <td>5:30 – 6:00 a. m.</td>
-                  <td>Meditando la Palabra</td>
-                  <td>Reflexiones y mensajes basados en la Palabra de Dios.</td>
-                </tr>
-                <tr>
-                  <td>6:00 – 7:00 a. m.</td>
-                  <td>Música del recuerdo</td>
-                  <td>Canciones que acompañan y evocan buenos momentos.</td>
-                </tr>
-                <tr>
-                  <td>7:00 – 8:00 a. m.</td>
-                  <td>Buenos días, comunidad</td>
-                  <td>Noticias, mensajes, acontecimientos y novedades de la comunidad.</td>
-                </tr>
-                <tr>
-                  <td>8:00 – 9:00 a. m.</td>
-                  <td>Aula al aire</td>
-                  <td>Lectura, escritura, matemáticas, inglés y experiencias de aprendizaje.</td>
-                </tr>
-                <tr>
-                  <td>9:00 – 10:00 a. m.</td>
-                  <td>Voces estudiantiles</td>
-                  <td>Entrevistas, opiniones, noticias y talentos de nuestros estudiantes.</td>
-                </tr>
-                <tr>
-                  <td>10:00 – 11:00 a. m.</td>
-                  <td>Música, cultura y tradición</td>
-                  <td>Ritmos, expresiones culturales y tradiciones de nuestra región.</td>
-                </tr>
-                <tr>
-                  <td>11:00 a. m. – 12:00 m.</td>
-                  <td>Noticias de nuestra comunidad</td>
-                  <td>Información y acontecimientos de interés comunitario.</td>
-                </tr>
-                <tr>
-                  <td>12:00 – 1:00 p. m.</td>
-                  <td>Música para compartir</td>
-                  <td>Selección musical para acompañar el mediodía.</td>
-                </tr>
-                <tr>
-                  <td>1:00 – 2:00 p. m.</td>
-                  <td>Campo y conocimiento</td>
-                  <td>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</td>
-                </tr>
-                <tr>
-                  <td>2:00 – 3:00 p. m.</td>
-                  <td>Voces de mi tierra</td>
-                  <td>Tradiciones, relatos, cultura, patrimonio y memoria regional.</td>
-                </tr>
-                <tr>
-                  <td>3:00 – 4:00 p. m.</td>
-                  <td>Ideas que transforman</td>
-                  <td>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- PROGRAMACIÓN DEL SÁBADO -->
-          <div class="schedule-saturday">
-            <h3>🎶 Sábados de música y propagandas</h3>
-
-            <p class="schedule-intro">
-              De 5:00 a. m. a 4:00 p. m. disfruta una programación
-              especial para compartir música, enviar saludos y conocer
-              los anuncios de nuestra comunidad.
-            </p>
-
-            <ul>
-              <li>5:00 a. m. – 8:00 a. m.: Música del recuerdo.</li>
-              <li>8:00 a. m. – 10:00 a. m.: Música variada.</li>
-              <li>10:00 a. m. – 12:00 m.: Complacencias y dedicatorias.</li>
-              <li>12:00 m. – 2:00 p. m.: Música tropical y regional.</li>
-              <li>2:00 p. m. – 4:00 p. m.: Música variada y propagandas.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VOCES ESTUDIANTILES -->
-    <section class="student-section" id="voces">
-      <div class="container student-content">
-        <div class="student-text">
-          <span class="section-kicker">EL PROTAGONISMO ES NUESTRO</span>
-          <h2>Las voces de nuestros estudiantes</h2>
-          <p>
-            Aquí los estudiantes tienen la palabra. Un espacio para expresar ideas,
-            desarrollar habilidades comunicativas, investigar, entrevistar
-            y compartir sus talentos.
-          </p>
-          <a href="#contacto" class="btn-secondary">PARTICIPA CON TU VOZ</a>
-        </div>
-
-        <div class="student-visual">
-          <div class="microphone">🎤</div>
-          <div class="sound-wave">
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <p>¡Tu voz también cuenta!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PODCASTS -->
-    <section class="section" id="podcasts">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">CONTENIDOS PARA ESCUCHAR</span>
-          <h2>Nuestros podcasts</h2>
-          <p>Historias, conversaciones y aprendizajes que permanecen disponibles para nuestra comunidad.</p>
-        </div>
-
-        <div class="podcast-grid">
-          <article class="podcast-card">
-            <span>🎧</span>
-            <h3>Historias de mi escuela</h3>
-            <p>Experiencias y recuerdos de nuestra comunidad educativa.</p>
-            <small>PRÓXIMAMENTE</small>
-          </article>
-
-          <article class="podcast-card">
-            <span>🗣️</span>
-            <h3>Hablemos de educación</h3>
-            <p>Conversaciones sobre enseñanza, aprendizaje y convivencia.</p>
-            <small>PRÓXIMAMENTE</small>
-          </article>
-
-          <article class="podcast-card">
-            <span>🌎</span>
-            <h3>Memorias de mi tierra</h3>
-            <p>Relatos, personajes y tradiciones de nuestro territorio.</p>
-            <small>PRÓXIMAMENTE</small>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- NOTICIAS ESCOLARES -->
-    <section class="section news-section" id="noticias">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">ACTUALIDAD INSTITUCIONAL</span>
-          <h2>Noticias escolares</h2>
-          <p>
-            Conoce las actividades, proyectos, eventos y acontecimientos
-            de nuestra comunidad educativa.
-          </p>
-        </div>
-
-        <div class="news-grid">
-          <article class="news-card">
-            <div class="news-icon">🏫</div>
-            <div class="news-content">
-              <span>VIDA INSTITUCIONAL</span>
-              <h3>Noticias de nuestra institución</h3>
-              <p>
-                Compartimos jornadas escolares, encuentros, experiencias
-                académicas y actividades que construyen nuestra comunidad educativa.
-              </p>
-              <small>IED ÓSCAR PISCIOTTI NUMA</small>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <div class="news-icon">🌱</div>
-            <div class="news-content">
-              <span>PROYECTOS ESCOLARES</span>
-              <h3>Aprendemos haciendo</h3>
-              <p>
-                Conoce nuestros proyectos pedagógicos, ambientales y agropecuarios,
-                donde los estudiantes aprenden mediante la práctica.
-              </p>
-              <small>INNOVACIÓN Y APRENDIZAJE</small>
-            </div>
-          </article>
-
-          <article class="news-card">
-            <div class="news-icon">🎭</div>
-            <div class="news-content">
-              <span>CULTURA Y COMUNIDAD</span>
-              <h3>La voz de nuestro territorio</h3>
-              <p>
-                Celebramos nuestras tradiciones, expresiones culturales,
-                encuentros comunitarios y talentos estudiantiles.
-              </p>
-              <small>IDENTIDAD Y PATRIMONIO</small>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- GALERÍA INSTITUCIONAL -->
-    <section class="gallery-section" id="galeria">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">NUESTRA HISTORIA EN IMÁGENES</span>
-          <h2>Galería institucional</h2>
-          <p>
-            Conoce las experiencias, proyectos, actividades y talentos
-            de la comunidad educativa de la IED Óscar Pisciotti Numa.
-          </p>
-        </div>
-
-        <div id="galleryStatus" class="gallery-status">
-          Cargando fotografías institucionales...
-        </div>
-
-        <div id="galleryCategories"></div>
-      </div>
-    </section>
-
-    <!-- LABORATORIO AGROPECUARIO -->
-    <section class="section" id="laboratorio">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">APRENDER HACIENDO</span>
-          <h2>Laboratorio Agropecuario Escolar</h2>
-          <p>
-            Un espacio pedagógico para explorar, experimentar y aprender
-            sobre el campo, el ambiente y la producción sostenible.
-          </p>
-        </div>
-
-        <div class="program-grid">
-          <article class="program-card">
-            <div class="program-icon">🐔</div>
-            <h3>Producción avícola</h3>
-            <p>Experiencias de aprendizaje relacionadas con el cuidado y manejo de aves.</p>
-          </article>
-
-          <article class="program-card">
-            <div class="program-icon">🌿</div>
-            <h3>Semilleros y cultivos</h3>
-            <p>Siembra, cuidado de plantas, reconocimiento del suelo y educación ambiental.</p>
-          </article>
-
-          <article class="program-card">
-            <div class="program-icon">🐟</div>
-            <h3>Piscicultura escolar</h3>
-            <p>Acercamiento al conocimiento de los peces, el agua y los sistemas de producción.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMUNIDAD -->
-    <section class="community-section" id="comunidad">
-      <div class="container community-content">
-        <span class="section-kicker">UNA VOZ QUE NOS UNE</span>
-        <h2>Somos escuela, somos comunidad</h2>
-        <p>
-          Desde Caño de Palma, El Banco, Magdalena, construimos un espacio
-          de participación, identidad, conocimiento y comunicación
-          para Colombia y el mundo.
-        </p>
-
-        <div class="community-values">
-          <span>EDUCACIÓN</span>
-          <span>CULTURA</span>
-          <span>IDENTIDAD</span>
-          <span>PARTICIPACIÓN</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section class="section contact-section" id="contacto">
-      <div class="container contact-content">
-        <div class="section-heading">
-          <span class="section-kicker">CONSTRUYAMOS JUNTOS</span>
-          <h2>¿Tienes algo que contar?</h2>
-          <p>
-            Invitamos a estudiantes, docentes, familias y habitantes
-            de nuestra comunidad a participar en Pisciotti Stereo 2.0.
-            Envíanos tus saludos, propuestas, noticias y mensajes.
-          </p>
-        </div>
-
-        <div class="contact-buttons">
-          <a class="btn-primary"
-             href="mailto:pisciottistereo@outlook.com">
-            ✉️ ESCRIBIR POR CORREO
-          </a>
-
-          <button class="btn-secondary" type="button" disabled
-                  title="Próximamente habilitaremos WhatsApp">
-            📱 WHATSAPP PRÓXIMAMENTE
-          </button>
-        </div>
-
-        <p class="player-note">
-          Correo oficial: pisciottistereo@outlook.com
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- PIE DE PÁGINA -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-brand">
-        <span>📻</span>
-        <h2>PISCIOTTI STEREO 2.0</h2>
-      </div>
-
-      <p>La voz que educa, informa y conecta.</p>
-      <p class="footer-location">Caño de Palma · El Banco · Magdalena · Colombia</p>
-      <div class="footer-line"></div>
-
-      <small>
-        © <span id="currentYear">2026</span> Pisciotti Stereo 2.0.
-        Proyecto educativo y comunitario. Todos los derechos reservados.
-      </small>
-    </div>
-  </footer>
-
-  <!-- VISOR DE FOTOGRAFÍAS -->
-  <div class="gallery-lightbox" id="galleryLightbox"
-       role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
-    <button class="gallery-close" id="galleryClose"
-            type="button" aria-label="Cerrar fotografía">×</button>
-    <img id="galleryLargeImage" src="" alt="">
-    <p class="gallery-caption" id="galleryCaption"></p>
-  </div>
-
-  <!-- CARGA AUTOMÁTICA DE FOTOGRAFÍAS -->
-  <script>
-    const galleryCategories = [
-      {
-        folder: "01_LECTURA",
-        title: "Lectura y aprendizaje",
-        description: "Experiencias de lectura, escritura y comprensión lectora."
-      },
-      {
-        folder: "02_ACTIVIDADES_PEDAGOGICAS",
-        title: "Actividades pedagógicas",
-        description: "Experiencias de aula y procesos de enseñanza y aprendizaje."
-      },
-      {
-        folder: "03_COMUNIDAD",
-        title: "Comunidad educativa",
-        description: "Encuentros, familias y actividades comunitarias."
-      },
-      {
-        folder: "04_PARTICIPACION_ESTUDIANTIL",
-        title: "Participación estudiantil",
-        description: "Liderazgo, convivencia y participación de los estudiantes."
-      },
-      {
-        folder: "05_LABORATORIO_AGROPECUARIO",
-        title: "Laboratorio Agropecuario",
-        description: "Proyectos productivos, cultivos y experiencias ambientales."
-      },
-      {
-        folder: "06_CI_SON_CANOA",
-        title: "CI Son Canoa",
-        description: "Experiencias culturales, musicales y tradiciones locales."
-      }
-    ];
-
-    const galleryContainer = document.getElementById("galleryCategories");
-    const galleryStatus = document.getElementById("galleryStatus");
-    const lightbox = document.getElementById("galleryLightbox");
-    const largeImage = document.getElementById("galleryLargeImage");
-    const galleryCaption = document.getElementById("galleryCaption");
-    const closeButton = document.getElementById("galleryClose");
-
-    function openGalleryImage(url, title) {
-      largeImage.src = url;
-      largeImage.alt = title;
-      galleryCaption.textContent = title;
-      lightbox.classList.add("active");
-    }
-
-    function closeGalleryImage() {
-      lightbox.classList.remove("active");
-      largeImage.src = "";
-    }
-
-    closeButton.addEventListener("click", closeGalleryImage);
-
-    lightbox.addEventListener("click", function(event) {
-      if (event.target === lightbox) {
-        closeGalleryImage();
-      }
-    });
-
-    document.addEventListener("keydown", function(event) {
-      if (event.key === "Escape") {
-        closeGalleryImage();
-      }
-    });
-
-    async function loadGallery() {
-      let totalPhotos = 0;
-      let loadedCategories = 0;
-
-      for (const category of galleryCategories) {
-        try {
-          const apiUrl =
-            "https://api.github.com/repos/vocesnativas/PisciottiStereo/contents/" +
-            encodeURIComponent(category.folder) +
-            "?ref=main";
-
-          const response = await fetch(apiUrl);
-
-          if (!response.ok) {
-            throw new Error("No se pudo consultar esta carpeta.");
-          }
-
-          const files = await response.json();
-
-          const photos = files.filter(file =>
-            file.type === "file" &&
-            /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
-          );
-
-          if (photos.length === 0) {
-            continue;
-          }
-
-          const categorySection = document.createElement("section");
-          categorySection.className = "gallery-category";
-
-          const categoryHeading = document.createElement("div");
-          categoryHeading.className = "gallery-category-heading";
-
-          const heading = document.createElement("h3");
-          heading.textContent = category.title;
-
-          const description = document.createElement("p");
-          description.textContent = category.description;
-
-          categoryHeading.appendChild(heading);
-          categoryHeading.appendChild(description);
-          categorySection.appendChild(categoryHeading);
-
-          const categoryGrid = document.createElement("div");
-          categoryGrid.className = "gallery-grid";
-
-          for (const photo of photos) {
-            const imageCard = document.createElement("article");
-            imageCard.className = "gallery-card";
-            imageCard.tabIndex = 0;
-            imageCard.setAttribute("role", "button");
-            imageCard.setAttribute(
-              "aria-label",
-              "Ampliar fotografía de " + category.title
-            );
-
-            const image = document.createElement("img");
-            image.src = photo.download_url;
-            image.alt = category.title;
-            image.loading = "lazy";
-
-            const imageInfo = document.createElement("div");
-            imageInfo.className = "gallery-card-info";
-
-            const imageTitle = document.createElement("h3");
-            imageTitle.textContent = category.title;
-
-            const imageDescription = document.createElement("p");
-            imageDescription.textContent = category.description;
-
-            imageInfo.appendChild(imageTitle);
-            imageInfo.appendChild(imageDescription);
-
-            imageCard.appendChild(image);
-            imageCard.appendChild(imageInfo);
-
-            imageCard.addEventListener("click", function() {
-              openGalleryImage(photo.download_url, category.title);
-            });
-
-            imageCard.addEventListener("keydown", function(event) {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                openGalleryImage(photo.download_url, category.title);
-              }
-            });
-
-            categoryGrid.appendChild(imageCard);
-          }
-
-          categorySection.appendChild(categoryGrid);
-          galleryContainer.appendChild(categorySection);
-
-          totalPhotos += photos.length;
-          loadedCategories++;
-
-        } catch (error) {
-          console.error("Error cargando " + category.folder, error);
-        }
-      }
-
-      if (totalPhotos > 0) {
-        galleryStatus.textContent =
-          "Explora nuestras " + totalPhotos +
-          " fotografías organizadas en " + loadedCategories +
-          " categorías de la comunidad educativa.";
-      } else {
-        galleryStatus.textContent =
-          "No fue posible cargar las fotografías. Intenta actualizar la página.";
-        galleryStatus.classList.add("gallery-error");
-      }
-    }
-
-    loadGallery();
-  </script>
-
-  <script src="script.js"></script>
+<header class="header">
+<div class="container nav-container">
+<a href="#inicio" class="brand" aria-label="Pisciotti Stereo 2.0, inicio">
+<span class="brand-icon">📻</span>
+<span class="brand-name">PISCIOTTI<strong>STEREO 2.0</strong></span>
+</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">☰</button>
+<nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+<a href="#inicio">Inicio</a>
+<a href="#programacion">Programación</a>
+<a href="#voces">Voces</a>
+<a href="#podcasts">Podcasts</a>
+<a href="#noticias">Noticias</a>
+<a href="#galeria">Galería</a>
+<a href="#comunidad">Comunidad</a>
+<a href="#contacto">Contacto</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+<div class="hero-overlay"></div>
+<div class="container hero-content">
+<span class="hero-label">● EMISORA EDUCATIVA Y COMUNITARIA</span>
+<p class="hero-location">CAÑO DE PALMA · EL BANCO · MAGDALENA</p>
+<h1>PISCIOTTI <span>STEREO 2.0</span></h1>
+<div class="gold-line"></div>
+<p class="hero-slogan">La voz que educa, informa y conecta.</p>
+<p class="hero-description">Un espacio donde la educación, la cultura, la creatividad y las voces de nuestra comunidad se encuentran.</p>
+<a href="#escuchar" class="btn-primary">🎧 ESCUCHAR EMISORA</a>
+</div>
+<div class="hero-bottom">
+<span>EDUCACIÓN</span><span>·</span><span>CULTURA</span><span>·</span><span>COMUNIDAD</span>
+</div>
+</section>
+
+<!-- REPRODUCTOR CORREGIDO -->
+<section class="listen-section" id="escuchar">
+<div class="container">
+<div class="player-card">
+<div class="player-icon"><span>♫</span></div>
+<div class="player-info">
+<span class="player-label">● TRANSMISIÓN EN VIVO</span>
+<h2>Escucha Pisciotti Stereo 2.0</h2>
+<p>Conéctate desde Caño de Palma para Colombia y el mundo.</p>
+
+<audio id="radioAudio" controls preload="none" playsinline style="display:block;width:100%;max-width:420px;margin-top:14px;">
+<source src="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1" type="audio/mpeg">
+Tu navegador no puede reproducir esta transmisión.
+</audio>
+
+<a class="player-direct-link"
+href="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1"
+target="_blank" rel="noopener">
+Escuchar directamente en Pisciotti Stereo
+</a>
+</div>
+</div>
+<p class="player-note">Pulsa ▶ para escuchar la emisora. Si no comienza la reproducción, utiliza el enlace directo.</p>
+</div>
+</section>
+
+<section class="section" id="programacion">
+<div class="container">
+<div class="section-heading">
+<span class="section-kicker">LO QUE TENEMOS PARA TI</span>
+<h2>Nuestra programación</h2>
+<p>Contenidos que informan, enseñan, entretienen y fortalecen nuestra identidad.</p>
+</div>
+
+<div class="program-grid">
+<article class="program-card"><div class="program-icon">🌅</div><h3>Buenos días, comunidad</h3><p>Noticias, mensajes, acontecimientos y novedades de nuestra comunidad.</p></article>
+<article class="program-card"><div class="program-icon">📚</div><h3>Aula al aire</h3><p>Lectura, escritura, matemáticas, inglés y experiencias de aprendizaje.</p></article>
+<article class="program-card"><div class="program-icon">🎙️</div><h3>Voces estudiantiles</h3><p>Entrevistas, opiniones, noticias y talentos de nuestros estudiantes.</p></article>
+<article class="program-card"><div class="program-icon">🌿</div><h3>Voces de mi tierra</h3><p>Tradiciones, relatos, cultura, patrimonio y memoria de nuestra región.</p></article>
+<article class="program-card"><div class="program-icon">🌾</div><h3>Campo y conocimiento</h3><p>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</p></article>
+<article class="program-card"><div class="program-icon">💡</div><h3>Ideas que transforman</h3><p>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</p></article>
+</div>
+
+<div class="schedule-block">
+<h3>📅 Programación de lunes a viernes</h3>
+<p class="schedule-intro">Acompáñanos de 5:00 de la mañana a 4:00 de la tarde con espacios de espiritualidad, educación, información, cultura y entretenimiento.</p>
+<div class="schedule-table-wrap">
+<table class="schedule-table">
+<thead><tr><th>Horario</th><th>Programa</th><th>Contenido</th></tr></thead>
+<tbody>
+<tr><td>5:00 – 5:30 a. m.</td><td>Al despertar con Dios</td><td>Oración y reflexión para comenzar el día.</td></tr>
+<tr><td>5:30 – 6:00 a. m.</td><td>Meditando la Palabra</td><td>Reflexiones y mensajes basados en la Palabra de Dios.</td></tr>
+<tr><td>6:00 – 7:00 a. m.</td><td>Música del recuerdo</td><td>Canciones que acompañan y evocan buenos momentos.</td></tr>
+<tr><td>7:00 – 8:00 a. m.</td><td>Buenos días, comunidad</td><td>Noticias, mensajes, acontecimientos y novedades de la comunidad.</td></tr>
+<tr><td>8:00 – 9:00 a. m.</td><td>Aula al aire</td><td>Lectura, escritura, matemáticas, inglés y experiencias de aprendizaje.</td></tr>
+<tr><td>9:00 – 10:00 a. m.</td><td>Voces estudiantiles</td><td>Entrevistas, opiniones, noticias y talentos de nuestros estudiantes.</td></tr>
+<tr><td>10:00 – 11:00 a. m.</td><td>Música, cultura y tradición</td><td>Ritmos, expresiones culturales y tradiciones de nuestra región.</td></tr>
+<tr><td>11:00 a. m. – 12:00 m.</td><td>Noticias de nuestra comunidad</td><td>Información y acontecimientos de interés comunitario.</td></tr>
+<tr><td>12:00 – 1:00 p. m.</td><td>Música para compartir</td><td>Selección musical para acompañar el mediodía.</td></tr>
+<tr><td>1:00 – 2:00 p. m.</td><td>Campo y conocimiento</td><td>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</td></tr>
+<tr><td>2:00 – 3:00 p. m.</td><td>Voces de mi tierra</td><td>Tradiciones, relatos, cultura, patrimonio y memoria regional.</td></tr>
+<tr><td>3:00 – 4:00 p. m.</td><td>Ideas que transforman</td><td>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="schedule-saturday">
+<h3>🎶 Sábados de música y propagandas</h3>
+<p class="schedule-intro">De 5:00 a. m. a 4:00 p. m. disfruta una programación especial para compartir música, enviar saludos y conocer los anuncios de nuestra comunidad.</p>
+<ul>
+<li>5:00 a. m. – 8:00 a. m.: Música del recuerdo.</li>
+<li>8:00 a. m. – 10:00 a. m.: Música variada.</li>
+<li>10:00 a. m. – 12:00 m.: Complacencias y dedicatorias.</li>
+<li>12:00 m. – 2:00 p. m.: Música tropical y regional.</li>
+<li>2:00 p. m. – 4:00 p. m.: Música variada y propagandas.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="student-section" id="voces">
+<div class="container student-content">
+<div class="student-text">
+<span class="section-kicker">EL PROTAGONISMO ES NUESTRO</span>
+<h2>Las voces de nuestros estudiantes</h2>
+<p>Aquí los estudiantes tienen la palabra. Un espacio para expresar ideas, desarrollar habilidades comunicativas, investigar, entrevistar y compartir sus talentos.</p>
+<a href="#contacto" class="btn-secondary">PARTICIPA CON TU VOZ</a>
+</div>
+<div class="student-visual">
+<div class="microphone">🎤</div>
+<div class="sound-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p>¡Tu voz también cuenta!</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="podcasts">
+<div class="container">
+<div class="section-heading">
+<span class="section-kicker">CONTENIDOS PARA ESCUCHAR</span>
+<h2>Nuestros podcasts</h2>
+<p>Historias, conversaciones y aprendizajes que permanecen disponibles para nuestra comunidad.</p>
+</div>
+<div class="podcast-grid">
+<article class="podcast-card"><span>🎧</span><h3>Historias de mi escuela</h3><p>Experiencias y recuerdos de nuestra comunidad educativa.</p><small>PRÓXIMAMENTE</small></article>
+<article class="podcast-card"><span>🗣️</span><h3>Hablemos de educación</h3><p>Conversaciones sobre enseñanza, aprendizaje y convivencia.</p><small>PRÓXIMAMENTE</small></article>
+<article class="podcast-card"><span>🌎</span><h3>Memorias de mi tierra</h3><p>Relatos, personajes y tradiciones de nuestro territorio.</p><small>PRÓXIMAMENTE</small></article>
+</div>
+</div>
+</section>
+
+<section class="section news-section" id="noticias">
+<div class="container">
+<div class="section-heading">
+<span class="section-kicker">ACTUALIDAD INSTITUCIONAL</span>
+<h2>Noticias escolares</h2>
+<p>Conoce las actividades, proyectos, eventos y acontecimientos de nuestra comunidad educativa.</p>
+</div>
+<div class="news-grid">
+<article class="news-card"><div class="news-icon">🏫</div><div class="news-content"><span>VIDA INSTITUCIONAL</span><h3>Noticias de nuestra institución</h3><p>Compartimos jornadas escolares, encuentros, experiencias académicas y actividades que construyen nuestra comunidad educativa.</p><small>IED ÓSCAR PISCIOTTI NUMA</small></div></article>
+<article class="news-card"><div class="news-icon">🌱</div><div class="news-content"><span>PROYECTOS ESCOLARES</span><h3>Aprendemos haciendo</h3><p>Conoce nuestros proyectos pedagógicos, ambientales y agropecuarios, donde los estudiantes aprenden mediante la práctica.</p><small>INNOVACIÓN Y APRENDIZAJE</small></div></article>
+<article class="news-card"><div class="news-icon">🎭</div><div class="news-content"><span>CULTURA Y COMUNIDAD</span><h3>La voz de nuestro territorio</h3><p>Celebramos nuestras tradiciones, expresiones culturales, encuentros comunitarios y talentos estudiantiles.</p><small>IDENTIDAD Y PATRIMONIO</small></div></article>
+</div>
+</div>
+</section>
+
+<section class="gallery-section" id="galeria">
+<div class="container">
+<div class="section-heading">
+<span class="section-kicker">NUESTRA HISTORIA EN IMÁGENES</span>
+<h2>Galería institucional</h2>
+<p>Conoce las experiencias, proyectos, actividades y talentos de la comunidad educativa de la IED Óscar Pisciotti Numa.</p>
+</div>
+<div id="galleryStatus" class="gallery-status">Cargando fotografías institucionales...</div>
+<div id="galleryCategories"></div>
+</div>
+</section>
+
+<section class="section" id="laboratorio">
+<div class="container">
+<div class="section-heading">
+<span class="section-kicker">APRENDER HACIENDO</span>
+<h2>Laboratorio Agropecuario Escolar</h2>
+<p>Un espacio pedagógico para explorar, experimentar y aprender sobre el campo, el ambiente y la producción sostenible.</p>
+</div>
+<div class="program-grid">
+<article class="program-card"><div class="program-icon">🐔</div><h3>Producción avícola</h3><p>Experiencias de aprendizaje relacionadas con el cuidado y manejo de aves.</p></article>
+<article class="program-card"><div class="program-icon">🌿</div><h3>Semilleros y cultivos</h3><p>Siembra, cuidado de plantas, reconocimiento del suelo y educación ambiental.</p></article>
+<article class="program-card"><div class="program-icon">🐟</div><h3>Piscicultura escolar</h3><p>Acercamiento al conocimiento de los peces, el agua y los sistemas de producción.</p></article>
+</div>
+</div>
+</section>
+
+<section class="community-section" id="comunidad">
+<div class="container community-content">
+<span class="section-kicker">UNA VOZ QUE NOS UNE</span>
+<h2>Somos escuela, somos comunidad</h2>
+<p>Desde Caño de Palma, El Banco, Magdalena, construimos un espacio de participación, identidad, conocimiento y comunicación para Colombia y el mundo.</p>
+<div class="community-values"><span>EDUCACIÓN</span><span>CULTURA</span><span>IDENTIDAD</span><span>PARTICIPACIÓN</span></div>
+</div>
+</section>
+
+<section class="section contact-section" id="contacto">
+<div class="container contact-content">
+<div class="section-heading">
+<span class="section-kicker">CONSTRUYAMOS JUNTOS</span>
+<h2>¿Tienes algo que contar?</h2>
+<p>Invitamos a estudiantes, docentes, familias y habitantes de nuestra comunidad a participar en Pisciotti Stereo 2.0. Envíanos tus saludos, propuestas, noticias y mensajes.</p>
+</div>
+<div class="contact-buttons">
+<a class="btn-primary" href="mailto:pisciottistereo@outlook.com">✉️ ESCRIBIR POR CORREO</a>
+<button class="btn-secondary" type="button" disabled title="Próximamente habilitaremos WhatsApp">📱 WHATSAPP PRÓXIMAMENTE</button>
+</div>
+<p class="player-note">Correo oficial: pisciottistereo@outlook.com</p>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-brand"><span>📻</span><h2>PISCIOTTI STEREO 2.0</h2></div>
+<p>La voz que educa, informa y conecta.</p>
+<p class="footer-location">Caño de Palma · El Banco · Magdalena · Colombia</p>
+<div class="footer-line"></div>
+<small>© <span id="currentYear">2026</span> Pisciotti Stereo 2.0. Proyecto educativo y comunitario. Todos los derechos reservados.</small>
+</div>
+</footer>
+
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+<button class="gallery-close" id="galleryClose" type="button" aria-label="Cerrar fotografía">×</button>
+<img id="galleryLargeImage" src="" alt="">
+<p class="gallery-caption" id="galleryCaption"></p>
+</div>
+
+<script>
+const galleryCategories=[
+{folder:"01_LECTURA",title:"Lectura y aprendizaje",description:"Experiencias de lectura, escritura y comprensión lectora."},
+{folder:"02_ACTIVIDADES_PEDAGOGICAS",title:"Actividades pedagógicas",description:"Experiencias de aula y procesos de enseñanza y aprendizaje."},
+{folder:"03_COMUNIDAD",title:"Comunidad educativa",description:"Encuentros, familias y actividades comunitarias."},
+{folder:"04_PARTICIPACION_ESTUDIANTIL",title:"Participación estudiantil",description:"Liderazgo, convivencia y participación de los estudiantes."},
+{folder:"05_LABORATORIO_AGROPECUARIO",title:"Laboratorio Agropecuario",description:"Proyectos productivos, cultivos y experiencias ambientales."},
+{folder:"06_CI_SON_CANOA",title:"CI Son Canoa",description:"Experiencias culturales, musicales y tradiciones locales."}
+];
+
+const galleryContainer=document.getElementById("galleryCategories");
+const galleryStatus=document.getElementById("galleryStatus");
+const lightbox=document.getElementById("galleryLightbox");
+const largeImage=document.getElementById("galleryLargeImage");
+const galleryCaption=document.getElementById("galleryCaption");
+const closeButton=document.getElementById("galleryClose");
+
+function openGalleryImage(url,title){
+largeImage.src=url;
+largeImage.alt=title;
+galleryCaption.textContent=title;
+lightbox.classList.add("active");
+}
+
+function closeGalleryImage(){
+lightbox.classList.remove("active");
+largeImage.src="";
+}
+
+closeButton.addEventListener("click",closeGalleryImage);
+lightbox.addEventListener("click",function(event){
+if(event.target===lightbox)closeGalleryImage();
+});
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape")closeGalleryImage();
+});
+
+async function loadGallery(){
+let totalPhotos=0;
+let loadedCategories=0;
+
+for(const category of galleryCategories){
+try{
+const apiUrl="https://api.github.com/repos/vocesnativos/PisciottiStereo/contents/"+encodeURIComponent(category.folder)+"?ref=main";
+const response=await fetch(apiUrl);
+if(!response.ok)throw new Error("No se pudo consultar esta carpeta.");
+const files=await response.json();
+const photos=files.filter(file=>file.type==="file"&&/\.(jpg|jpeg|png|webp|gif)$/i.test(file.name));
+if(photos.length===0)continue;
+
+const categorySection=document.createElement("section");
+categorySection.className="gallery-category";
+const categoryHeading=document.createElement("div");
+categoryHeading.className="gallery-category-heading";
+const heading=document.createElement("h3");
+heading.textContent=category.title;
+const description=document.createElement("p");
+description.textContent=category.description;
+categoryHeading.appendChild(heading);
+categoryHeading.appendChild(description);
+categorySection.appendChild(categoryHeading);
+
+const categoryGrid=document.createElement("div");
+categoryGrid.className="gallery-grid";
+
+for(const photo of photos){
+const imageCard=document.createElement("article");
+imageCard.className="gallery-card";
+imageCard.tabIndex=0;
+imageCard.setAttribute("role","button");
+imageCard.setAttribute("aria-label","Ampliar fotografía de "+category.title);
+
+const image=document.createElement("img");
+image.src=photo.download_url;
+image.alt=category.title;
+image.loading="lazy";
+
+const imageInfo=document.createElement("div");
+imageInfo.className="gallery-card-info";
+const imageTitle=document.createElement("h3");
+imageTitle.textContent=category.title;
+const imageDescription=document.createElement("p");
+imageDescription.textContent=category.description;
+imageInfo.appendChild(imageTitle);
+imageInfo.appendChild(imageDescription);
+imageCard.appendChild(image);
+imageCard.appendChild(imageInfo);
+
+imageCard.addEventListener("click",function(){
+openGalleryImage(photo.download_url,category.title);
+});
+imageCard.addEventListener("keydown",function(event){
+if(event.key==="Enter"||event.key===" "){
+event.preventDefault();
+openGalleryImage(photo.download_url,category.title);
+}
+});
+categoryGrid.appendChild(imageCard);
+}
+
+categorySection.appendChild(categoryGrid);
+galleryContainer.appendChild(categorySection);
+totalPhotos+=photos.length;
+loadedCategories++;
+}catch(error){
+console.error("Error cargando "+category.folder,error);
+}
+}
+
+if(totalPhotos>0){
+galleryStatus.textContent="Explora nuestras "+totalPhotos+" fotografías organizadas en "+loadedCategories+" categorías de la comunidad educativa.";
+}else{
+galleryStatus.textContent="No fue posible cargar las fotografías. Intenta actualizar la página.";
+galleryStatus.classList.add("gallery-error");
+}
+}
+
+loadGallery();
+</script>
+
+<script src="script.js"></script>
 </body>
 </html>
