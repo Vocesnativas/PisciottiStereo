@@ -92,7 +92,6 @@
 </div>
 </section>
 
-<!-- REPRODUCTOR CORREGIDO -->
 <section class="listen-section" id="escuchar">
 <div class="container">
 <div class="player-card">
@@ -107,9 +106,7 @@
 Tu navegador no puede reproducir esta transmisión.
 </audio>
 
-<a class="player-direct-link"
-href="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1"
-target="_blank" rel="noopener">
+<a class="player-direct-link" href="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1" target="_blank" rel="noopener">
 Escuchar directamente en Pisciotti Stereo
 </a>
 </div>
@@ -130,7 +127,7 @@ Escuchar directamente en Pisciotti Stereo
 <article class="program-card"><div class="program-icon">🌅</div><h3>Buenos días, comunidad</h3><p>Noticias, mensajes, acontecimientos y novedades de nuestra comunidad.</p></article>
 <article class="program-card"><div class="program-icon">📚</div><h3>Aula al aire</h3><p>Lectura, escritura, matemáticas, inglés y experiencias de aprendizaje.</p></article>
 <article class="program-card"><div class="program-icon">🎙️</div><h3>Voces estudiantiles</h3><p>Entrevistas, opiniones, noticias y talentos de nuestros estudiantes.</p></article>
-<article class="program-card"><div class="program-icon">🌿</div><h3>Voces de mi tierra</h3><p>Tradiciones, relatos, cultura, patrimonio y memoria de nuestra región.</p></article>
+<article class="program-card"><div class="program-icon">🌿</div><h3>Voces de mi tierra</h3><p>Tradiciones, relatos, cultura, patrimonio y saberes de nuestra región.</p></article>
 <article class="program-card"><div class="program-icon">🌾</div><h3>Campo y conocimiento</h3><p>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</p></article>
 <article class="program-card"><div class="program-icon">💡</div><h3>Ideas que transforman</h3><p>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</p></article>
 </div>
@@ -226,7 +223,7 @@ Escuchar directamente en Pisciotti Stereo
 <h2>Galería institucional</h2>
 <p>Conoce las experiencias, proyectos, actividades y talentos de la comunidad educativa de la IED Óscar Pisciotti Numa.</p>
 </div>
-<div id="galleryStatus" class="gallery-status">Cargando fotografías institucionales...</div>
+<div id="galleryStatus" class="gallery-status" aria-live="polite">Cargando fotografías institucionales...</div>
 <div id="galleryCategories"></div>
 </div>
 </section>
@@ -266,6 +263,7 @@ Escuchar directamente en Pisciotti Stereo
 <a class="btn-primary" href="mailto:pisciottistereo@outlook.com">✉️ ESCRIBIR POR CORREO</a>
 <button class="btn-secondary" type="button" disabled title="Próximamente habilitaremos WhatsApp">📱 WHATSAPP PRÓXIMAMENTE</button>
 </div>
+</div>
 </section>
 
 </main>
@@ -287,120 +285,223 @@ Escuchar directamente en Pisciotti Stereo
 </div>
 
 <script>
-const galleryCategories=[
-{folder:"01_LECTURA",title:"Lectura y aprendizaje",description:"Experiencias de lectura, escritura y comprensión lectora."},
-{folder:"02_ACTIVIDADES_PEDAGOGICAS",title:"Actividades pedagógicas",description:"Experiencias de aula y procesos de enseñanza y aprendizaje."},
-{folder:"03_COMUNIDAD",title:"Comunidad educativa",description:"Encuentros, familias y actividades comunitarias."},
-{folder:"04_PARTICIPACION_ESTUDIANTIL",title:"Participación estudiantil",description:"Liderazgo, convivencia y participación de los estudiantes."},
-{folder:"05_LABORATORIO_AGROPECUARIO",title:"Laboratorio Agropecuario",description:"Proyectos productivos, cultivos y experiencias ambientales."},
-{folder:"06_CI_SON_CANOA",title:"CI Son Canoa",description:"Experiencias culturales, musicales y tradiciones locales."}
+"use strict";
+
+const galleryCategories = [
+  {
+    folder: "01_LECTURA",
+    title: "Lectura y aprendizaje",
+    description: "Experiencias de lectura, escritura y comprensión lectora."
+  },
+  {
+    folder: "02_ACTIVIDADES_PEDAGOGICAS",
+    title: "Actividades pedagógicas",
+    description: "Experiencias de aula y procesos de enseñanza y aprendizaje."
+  },
+  {
+    folder: "03_COMUNIDAD",
+    title: "Comunidad educativa",
+    description: "Encuentros, familias y actividades comunitarias."
+  },
+  {
+    folder: "04_PARTICIPACION_ESTUDIANTIL",
+    title: "Participación estudiantil",
+    description: "Liderazgo, convivencia y participación de los estudiantes."
+  },
+  {
+    folder: "05_LABORATORIO_AGROPECUARIO",
+    title: "Laboratorio Agropecuario",
+    description: "Proyectos productivos, cultivos y experiencias ambientales."
+  },
+  {
+    folder: "06_CI_SON_CANOA",
+    title: "CI Son Canoa",
+    description: "Experiencias culturales, musicales y tradiciones locales."
+  }
 ];
 
-const galleryContainer=document.getElementById("galleryCategories");
-const galleryStatus=document.getElementById("galleryStatus");
-const lightbox=document.getElementById("galleryLightbox");
-const largeImage=document.getElementById("galleryLargeImage");
-const galleryCaption=document.getElementById("galleryCaption");
-const closeButton=document.getElementById("galleryClose");
+const galleryContainer = document.getElementById("galleryCategories");
+const galleryStatus = document.getElementById("galleryStatus");
+const lightbox = document.getElementById("galleryLightbox");
+const largeImage = document.getElementById("galleryLargeImage");
+const galleryCaption = document.getElementById("galleryCaption");
+const closeButton = document.getElementById("galleryClose");
 
-function openGalleryImage(url,title){
-largeImage.src=url;
-largeImage.alt=title;
-galleryCaption.textContent=title;
-lightbox.classList.add("active");
+function openGalleryImage(url, title) {
+  largeImage.src = url;
+  largeImage.alt = title;
+  galleryCaption.textContent = title;
+  lightbox.classList.add("active");
 }
 
-function closeGalleryImage(){
-lightbox.classList.remove("active");
-largeImage.src="";
+function closeGalleryImage() {
+  lightbox.classList.remove("active");
+  largeImage.src = "";
+  largeImage.alt = "";
 }
 
-closeButton.addEventListener("click",closeGalleryImage);
-lightbox.addEventListener("click",function(event){
-if(event.target===lightbox)closeGalleryImage();
+closeButton.addEventListener("click", closeGalleryImage);
+
+lightbox.addEventListener("click", function(event) {
+  if (event.target === lightbox) {
+    closeGalleryImage();
+  }
 });
-document.addEventListener("keydown",function(event){
-if(event.key==="Escape")closeGalleryImage();
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeGalleryImage();
+  }
 });
 
-async function loadGallery(){
-let totalPhotos=0;
-let loadedCategories=0;
+async function loadGallery() {
+  galleryStatus.textContent = "Cargando fotografías institucionales...";
+  galleryStatus.classList.remove("gallery-error");
+  galleryContainer.innerHTML = "";
 
-for(const category of galleryCategories){
-try{
-const apiUrl="https://api.github.com/repos/vocesnativos/PisciottiStereo/contents/"+encodeURIComponent(category.folder)+"?ref=main";
-const response=await fetch(apiUrl);
-if(!response.ok)throw new Error("No se pudo consultar esta carpeta.");
-const files=await response.json();
-const photos=files.filter(file=>file.type==="file"&&/\.(jpg|jpeg|png|webp|gif)$/i.test(file.name));
-if(photos.length===0)continue;
+  try {
+    const apiUrl =
+      "https://api.github.com/repos/vocesnativas/PisciottiStereo/git/trees/main?recursive=1";
 
-const categorySection=document.createElement("section");
-categorySection.className="gallery-category";
-const categoryHeading=document.createElement("div");
-categoryHeading.className="gallery-category-heading";
-const heading=document.createElement("h3");
-heading.textContent=category.title;
-const description=document.createElement("p");
-description.textContent=category.description;
-categoryHeading.appendChild(heading);
-categoryHeading.appendChild(description);
-categorySection.appendChild(categoryHeading);
+    const response = await fetch(apiUrl, {
+      headers: {
+        "Accept": "application/vnd.github+json"
+      },
+      cache: "no-store"
+    });
 
-const categoryGrid=document.createElement("div");
-categoryGrid.className="gallery-grid";
+    if (!response.ok) {
+      throw new Error("GitHub respondió con el código " + response.status);
+    }
 
-for(const photo of photos){
-const imageCard=document.createElement("article");
-imageCard.className="gallery-card";
-imageCard.tabIndex=0;
-imageCard.setAttribute("role","button");
-imageCard.setAttribute("aria-label","Ampliar fotografía de "+category.title);
+    const data = await response.json();
 
-const image=document.createElement("img");
-image.src=photo.download_url;
-image.alt=category.title;
-image.loading="lazy";
+    if (!Array.isArray(data.tree)) {
+      throw new Error("GitHub no devolvió el listado de archivos.");
+    }
 
-const imageInfo=document.createElement("div");
-imageInfo.className="gallery-card-info";
-const imageTitle=document.createElement("h3");
-imageTitle.textContent=category.title;
-const imageDescription=document.createElement("p");
-imageDescription.textContent=category.description;
-imageInfo.appendChild(imageTitle);
-imageInfo.appendChild(imageDescription);
-imageCard.appendChild(image);
-imageCard.appendChild(imageInfo);
+    if (data.truncated) {
+      throw new Error("El listado de archivos de GitHub llegó incompleto.");
+    }
 
-imageCard.addEventListener("click",function(){
-openGalleryImage(photo.download_url,category.title);
-});
-imageCard.addEventListener("keydown",function(event){
-if(event.key==="Enter"||event.key===" "){
-event.preventDefault();
-openGalleryImage(photo.download_url,category.title);
-}
-});
-categoryGrid.appendChild(imageCard);
-}
+    let totalPhotos = 0;
+    let loadedCategories = 0;
 
-categorySection.appendChild(categoryGrid);
-galleryContainer.appendChild(categorySection);
-totalPhotos+=photos.length;
-loadedCategories++;
-}catch(error){
-console.error("Error cargando "+category.folder,error);
-}
-}
+    for (const category of galleryCategories) {
+      const photos = data.tree.filter(function(file) {
+        return file.type === "blob" &&
+          file.path.startsWith(category.folder + "/") &&
+          /\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
+      });
 
-if(totalPhotos>0){
-galleryStatus.textContent="Explora nuestras "+totalPhotos+" fotografías organizadas en "+loadedCategories+" categorías de la comunidad educativa.";
-}else{
-galleryStatus.textContent="No fue posible cargar las fotografías. Intenta actualizar la página.";
-galleryStatus.classList.add("gallery-error");
-}
+      if (photos.length === 0) {
+        continue;
+      }
+
+      photos.sort(function(a, b) {
+        return a.path.localeCompare(b.path, "es", {
+          numeric: true,
+          sensitivity: "base"
+        });
+      });
+
+      const categorySection = document.createElement("section");
+      categorySection.className = "gallery-category";
+
+      const categoryHeading = document.createElement("div");
+      categoryHeading.className = "gallery-category-heading";
+
+      const heading = document.createElement("h3");
+      heading.textContent = category.title;
+
+      const description = document.createElement("p");
+      description.textContent = category.description;
+
+      categoryHeading.appendChild(heading);
+      categoryHeading.appendChild(description);
+      categorySection.appendChild(categoryHeading);
+
+      const categoryGrid = document.createElement("div");
+      categoryGrid.className = "gallery-grid";
+
+      for (const photo of photos) {
+        const imageUrl =
+          "https://raw.githubusercontent.com/vocesnativas/PisciottiStereo/main/" +
+          photo.path.split("/").map(encodeURIComponent).join("/");
+
+        const imageCard = document.createElement("article");
+        imageCard.className = "gallery-card";
+        imageCard.tabIndex = 0;
+        imageCard.setAttribute("role", "button");
+        imageCard.setAttribute(
+          "aria-label",
+          "Ampliar fotografía de " + category.title
+        );
+
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = category.title;
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        image.addEventListener("error", function() {
+          imageCard.classList.add("image-unavailable");
+          image.alt = "No se pudo cargar esta fotografía";
+        });
+
+        const imageInfo = document.createElement("div");
+        imageInfo.className = "gallery-card-info";
+
+        const imageTitle = document.createElement("h3");
+        imageTitle.textContent = category.title;
+
+        const imageDescription = document.createElement("p");
+        imageDescription.textContent = category.description;
+
+        imageInfo.appendChild(imageTitle);
+        imageInfo.appendChild(imageDescription);
+
+        imageCard.appendChild(image);
+        imageCard.appendChild(imageInfo);
+
+        imageCard.addEventListener("click", function() {
+          openGalleryImage(imageUrl, category.title);
+        });
+
+        imageCard.addEventListener("keydown", function(event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openGalleryImage(imageUrl, category.title);
+          }
+        });
+
+        categoryGrid.appendChild(imageCard);
+      }
+
+      categorySection.appendChild(categoryGrid);
+      galleryContainer.appendChild(categorySection);
+
+      totalPhotos += photos.length;
+      loadedCategories++;
+    }
+
+    if (totalPhotos > 0) {
+      galleryStatus.textContent =
+        "Explora nuestras " + totalPhotos +
+        " fotografías organizadas en " + loadedCategories +
+        " categorías de la comunidad educativa.";
+    } else {
+      throw new Error("No se encontraron fotografías en las seis carpetas.");
+    }
+
+  } catch (error) {
+    console.error("Error cargando la galería:", error);
+
+    galleryStatus.textContent =
+      "No fue posible cargar las fotografías. Intenta actualizar la página.";
+
+    galleryStatus.classList.add("gallery-error");
+  }
 }
 
 loadGallery();
