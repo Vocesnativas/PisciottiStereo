@@ -274,15 +274,16 @@ Tu navegador no puede reproducir esta transmisión.
 <section class="student-section" id="voces">
 <div class="container student-content">
 <div class="student-text">
-<span class="section-kicker">EL PROTAGONISMO ES NUESTRO</span>
+<span class="section-kicker">EL PROTAGONISMO ES NUESTRO · ESPACIO EN DIRECTO</span>
 <h2>Las voces de nuestros estudiantes</h2>
-<p>Aquí los estudiantes tienen la palabra. Un espacio para expresar ideas, desarrollar habilidades comunicativas, investigar, entrevistar y compartir sus talentos.</p>
-<a href="#contacto" class="btn-secondary">PARTICIPA CON TU VOZ</a>
+<p>Este es nuestro momento de transmisión: durante el programa Voces estudiantiles, los estudiantes podrán participar al aire con entrevistas, noticias, opiniones, relatos y muestras de talento, acompañados por el equipo de la emisora.</p>
+<p><strong>¿Quieres salir al aire?</strong> Envía tu solicitud y coordinaremos contigo la participación, el tema y el horario. La intervención en directo se realiza desde la cabina o mediante el enlace de comunicación que habilite el equipo de Pisciotti Stereo 2.0.</p>
+<a id="liveStudentParticipation" href="mailto:pisciottistereo@outlook.com?subject=Solicitud%20para%20participar%20en%20Voces%20estudiantiles" class="btn-secondary">🎙️ SOLICITAR PARTICIPACIÓN EN DIRECTO</a>
 </div>
 <div class="student-visual">
 <div class="microphone">🎤</div>
 <div class="sound-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<p>¡Tu voz también cuenta!</p>
+<p><span class="live-pulse"></span> ¡Tu voz puede estar al aire!</p>
 </div>
 </div>
 </section>
@@ -710,6 +711,21 @@ scheduleToggleIcon.textContent=isExpanded?"📅":"📖";
 document.getElementById("backToTop").addEventListener("click",function(){
 window.scrollTo({top:0,behavior:"smooth"});
 });
+
+/* SOLICITUD DE PARTICIPACIÓN EN DIRECTO: NO ABRE EL MICRÓFONO AUTOMÁTICAMENTE */
+const liveStudentParticipation=document.getElementById("liveStudentParticipation");
+if(liveStudentParticipation){
+  const liveSubject="Solicitud para participar en directo - Voces estudiantiles";
+  const liveBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
+  "Quiero solicitar un espacio para participar en directo en el programa Voces estudiantiles.\n\n"+
+  "Nombre del estudiante: \n"+
+  "Grado y sede: \n"+
+  "Tema o propuesta: \n"+
+  "Docente o adulto responsable que acompaña: \n"+
+  "Disponibilidad: \n\n"+
+  "Entiendo que la participación al aire debe ser coordinada previamente con el equipo de la emisora.";
+  liveStudentParticipation.href="mailto:pisciottistereo@outlook.com?subject="+encodeURIComponent(liveSubject)+"&body="+encodeURIComponent(liveBody);
+}
 
 /* CORREO PERSONALIZADO PARA SOLICITUDES MUSICALES */
 const songRequestButton=document.getElementById("songRequestButton");
