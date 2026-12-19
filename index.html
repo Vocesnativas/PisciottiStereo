@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -121,7 +122,34 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .news-modal-gallery img{width:100%;height:170px;object-fit:cover;border-radius:10px;background:#edf0f5}
 .news-modal-status{font-size:13px;color:#647084;margin-top:12px}
 .news-modal-close-link{display:inline-block;margin-top:22px;padding:12px 19px;border-radius:8px;background:#102447;color:#fff;text-decoration:none;font-weight:700;cursor:pointer;border:0}
-@media(max-width:850px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* NUEVA SECCIÓN COMUNIDAD */
+.community-section{position:relative;overflow:hidden;padding:85px 0;background:linear-gradient(135deg,#08152e 0%,#102b50 58%,#173b5e 100%);color:#fff}
+.community-section::before{content:"";position:absolute;width:350px;height:350px;border:1px solid rgba(198,155,66,.18);border-radius:50%;top:-180px;right:-100px}
+.community-section::after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(198,155,66,.13);border-radius:50%;bottom:-150px;left:-80px}
+.community-content{position:relative;z-index:1;text-align:center}
+.community-content .section-kicker{color:#e3bd69}
+.community-content h2{color:#fff;font-size:clamp(30px,4vw,43px);margin:12px 0 18px}
+.community-intro{max-width:790px;margin:0 auto;color:#e0e7f0;font-size:16px;line-height:1.8}
+.community-values{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:28px 0 38px}
+.community-values span{padding:9px 17px;border:1px solid rgba(198,155,66,.65);border-radius:30px;color:#f0d28f;font-size:12px;font-weight:800;letter-spacing:1px}
+.community-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;text-align:left}
+.community-card{padding:28px 24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:15px;transition:transform .25s,background .25s}
+.community-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.13)}
+.community-card-icon{font-size:37px;margin-bottom:16px}
+.community-card h3{color:#f0d28f;font-size:20px;margin:0 0 12px}
+.community-card p{color:#e0e7f0;font-size:14px;line-height:1.75;margin:0}
+.community-message{max-width:760px;margin:42px auto 0;padding:30px 24px;background:#fff;border-radius:16px;color:#102447;box-shadow:0 12px 35px rgba(0,0,0,.18)}
+.community-message>span{font-size:36px}
+.community-message h3{font-size:25px;margin:12px 0;color:#102447}
+.community-message p{max-width:570px;margin:0 auto 20px;color:#596579;line-height:1.7}
+.community-signature{margin:32px 0 0;color:#e3bd69;font-size:12px;font-weight:800;letter-spacing:1.5px}
+
+@media(max-width:850px){
+.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.community-grid{grid-template-columns:1fr 1fr}
+.community-card:last-child{grid-column:1/-1}
+}
 @media(max-width:550px){
 .gallery-grid{grid-template-columns:1fr}
 .gallery-card img{height:220px}
@@ -138,6 +166,13 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .news-modal-box h2{font-size:22px}
 .news-modal-gallery{grid-template-columns:1fr}
 .news-modal-gallery img{height:210px}
+.community-section{padding:65px 0}
+.community-grid{grid-template-columns:1fr}
+.community-card:last-child{grid-column:auto}
+.community-card{padding:24px 20px}
+.community-message{padding:25px 18px}
+.community-message h3{font-size:21px}
+.community-signature{font-size:10px;line-height:1.8}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -390,12 +425,76 @@ Tu navegador no puede reproducir esta transmisión.
 </div>
 </section>
 
+<!-- COMUNIDAD: SECCIÓN ACTUALIZADA -->
 <section class="community-section" id="comunidad">
 <div class="container community-content">
+
 <span class="section-kicker">UNA VOZ QUE NOS UNE</span>
+
 <h2>Somos escuela, somos comunidad</h2>
-<p>Desde Caño de Palma, El Banco, Magdalena, construimos un espacio de participación, identidad, conocimiento y comunicación para Colombia y el mundo.</p>
-<div class="community-values"><span>EDUCACIÓN</span><span>CULTURA</span><span>IDENTIDAD</span><span>PARTICIPACIÓN</span></div>
+
+<p class="community-intro">
+Pisciotti Stereo 2.0 es un punto de encuentro para estudiantes,
+docentes, familias y habitantes de Caño de Palma. Aquí compartimos
+experiencias, reconocemos nuestros talentos y fortalecemos los
+lazos que nos unen.
+</p>
+
+<div class="community-values">
+<span>EDUCACIÓN</span>
+<span>CULTURA</span>
+<span>IDENTIDAD</span>
+<span>PARTICIPACIÓN</span>
+</div>
+
+<div class="community-grid">
+
+<article class="community-card">
+<div class="community-card-icon">👨‍👩‍👧‍👦</div>
+<h3>Familia y escuela</h3>
+<p>
+Un espacio para reconocer el acompañamiento de las familias
+en la formación, el aprendizaje y el bienestar de nuestros estudiantes.
+</p>
+</article>
+
+<article class="community-card">
+<div class="community-card-icon">🎙️</div>
+<h3>La comunidad tiene la palabra</h3>
+<p>
+Compartimos testimonios, propuestas, experiencias, mensajes
+y voces que representan la vida de nuestro territorio.
+</p>
+</article>
+
+<article class="community-card">
+<div class="community-card-icon">🤝</div>
+<h3>Encuentros comunitarios</h3>
+<p>
+Difundimos actividades culturales, jornadas educativas,
+iniciativas ambientales y proyectos que construyen comunidad.
+</p>
+</article>
+
+</div>
+
+<div class="community-message">
+<span>📻</span>
+<h3>¡Esta emisora también es tuya!</h3>
+<p>
+Participa, comparte tus ideas y ayúdanos a contar las historias
+que hacen grande a nuestra comunidad.
+</p>
+<a href="#contacto" class="dynamic-action">
+<span class="action-icon">✉️</span>
+COMPARTE TU MENSAJE
+</a>
+</div>
+
+<p class="community-signature">
+CAÑO DE PALMA · EL BANCO · MAGDALENA · COLOMBIA
+</p>
+
 </div>
 </section>
 
@@ -658,7 +757,7 @@ const data=await response.json();
 const photos=(data.tree||[]).filter(function(file){
 return file.type==="blob"&&
 file.path.startsWith(news.folder+"/")&&
-/\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
+/ \.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
 }).sort(function(a,b){
 return a.path.localeCompare(b.path,"es",{numeric:true,sensitivity:"base"});
 }).slice(0,3);
@@ -781,7 +880,7 @@ for(const category of galleryCategories){
 const photos=data.tree.filter(function(file){
 return file.type==="blob"&&
 file.path.startsWith(category.folder+"/")&&
-/\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
+/ \.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
 });
 
 if(photos.length===0)continue;
