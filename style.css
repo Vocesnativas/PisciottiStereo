@@ -981,3 +981,11 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ESTADO DEL REPRODUCTOR DE RADIO */
+.signal-dot{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#d69a35;vertical-align:middle}
+.signal-dot.is-playing{background:#27c76f;box-shadow:0 0 0 4px rgba(39,199,111,.14);animation:pulseLive 1.5s infinite}
+.signal-dot.has-error{background:#d94b4b;box-shadow:0 0 0 4px rgba(217,75,75,.12)}
+.radio-status{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.radio-status.is-playing{color:#16834b;font-weight:700}
+.radio-status.has-error{color:#b33b3b;font-weight:700}
