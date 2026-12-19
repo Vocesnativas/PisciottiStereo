@@ -10,13 +10,14 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
+/* GALERÍA */
 .gallery-section{background:#f4f6fa;padding:75px 0}
 .gallery-category{margin-top:45px}
 .gallery-category-heading{border-left:5px solid #c69b42;padding:8px 18px;margin-bottom:22px}
 .gallery-category-heading h3{color:#102447;font-size:23px;margin:0 0 7px}
 .gallery-category-heading p{color:#647084;margin:0;font-size:14px}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.gallery-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.08);cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.gallery-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.08);cursor:pointer;transition:transform .25s,box-shadow .25s}
 .gallery-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.14)}
 .gallery-card img{width:100%;height:230px;object-fit:cover;display:block}
 .gallery-card-info{padding:16px}
@@ -29,6 +30,9 @@
 .gallery-lightbox img{max-width:92%;max-height:82vh;object-fit:contain;border-radius:8px}
 .gallery-close{position:absolute;top:18px;right:25px;background:transparent;border:none;color:white;font-size:38px;cursor:pointer}
 .gallery-caption{position:absolute;bottom:18px;color:white;text-align:center;font-size:14px}
+.gallery-card.image-unavailable{display:none}
+
+/* PROGRAMACIÓN */
 .schedule-block{margin-top:48px;background:#fff;border-radius:16px;padding:28px;box-shadow:0 5px 22px rgba(0,0,0,.07)}
 .schedule-block h3{color:#102447;font-size:23px;margin:0 0 8px}
 .schedule-intro{color:#647084;margin:0 0 20px;line-height:1.6}
@@ -41,21 +45,26 @@
 .schedule-saturday{margin-top:30px;padding:23px;border-left:5px solid #c69b42;border-radius:10px;background:#f7f8fb}
 .schedule-saturday h3{margin-bottom:8px}
 .schedule-saturday ul{margin:12px 0 0;padding-left:22px;color:#526078;line-height:1.9}
+.schedule-toggle{display:inline-flex;align-items:center;gap:9px;margin:12px 0 5px;padding:12px 19px;border:0;border-radius:9px;background:#102447;color:#fff;font-weight:800;cursor:pointer;transition:.25s}
+.schedule-toggle:hover{background:#c69b42;color:#102447;transform:translateY(-2px)}
+.schedule-content{overflow:hidden;max-height:3000px;opacity:1;transition:max-height .45s ease,opacity .35s ease}
+.schedule-content.collapsed{max-height:0;opacity:0;pointer-events:none}
 .player-direct-link{display:inline-block;margin-top:14px;color:#c69b42;font-weight:700}
 .program-icon{display:flex;align-items:center;justify-content:center}
-.gallery-card.image-unavailable{display:none}
 
-/* SEIS PROGRAMAS INTERACTIVOS */
-.program-card.program-clickable{cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
-.program-card.program-clickable:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.13)}
+/* PROGRAMAS INTERACTIVOS */
+.program-card.program-clickable{cursor:pointer;transition:transform .25s,box-shadow .25s}
+.program-card.program-clickable:hover{transform:translateY(-7px);box-shadow:0 12px 28px rgba(0,0,0,.15)}
 .program-card.program-clickable:focus-visible{outline:3px solid #c69b42;outline-offset:4px}
 .program-action{display:inline-block;margin-top:12px;color:#a77d2c;font-weight:700;font-size:13px}
+.program-card.program-clickable:active{transform:scale(.97)}
 
-/* VENTANA DE CADA PROGRAMA */
+/* VENTANA DE PROGRAMAS */
 .program-modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(3,12,29,.82);padding:20px;align-items:center;justify-content:center}
-.program-modal.active{display:flex}
-.program-modal-box{position:relative;background:#fff;width:100%;max-width:650px;max-height:88vh;overflow-y:auto;border-radius:18px;padding:35px;box-shadow:0 15px 50px rgba(0,0,0,.3)}
-.program-modal-close{position:absolute;top:12px;right:17px;border:0;background:#f0f2f6;color:#102447;width:38px;height:38px;border-radius:50%;font-size:27px;cursor:pointer}
+.program-modal.active{display:flex;animation:fadeIn .25s ease}
+.program-modal-box{position:relative;background:#fff;width:100%;max-width:650px;max-height:88vh;overflow-y:auto;border-radius:18px;padding:35px;box-shadow:0 15px 50px rgba(0,0,0,.3);animation:modalUp .3s ease}
+.program-modal-close{position:absolute;top:12px;right:17px;border:0;background:#f0f2f6;color:#102447;width:38px;height:38px;border-radius:50%;font-size:27px;cursor:pointer;transition:.2s}
+.program-modal-close:hover{background:#c69b42;transform:rotate(90deg)}
 .program-modal-icon{font-size:48px;margin-bottom:10px}
 .program-modal-kicker{color:#a77d2c;font-size:12px;font-weight:800;letter-spacing:1.5px}
 .program-modal-box h2{color:#102447;font-size:28px;margin:8px 35px 15px 0}
@@ -63,11 +72,38 @@
 .program-modal-box h3{color:#102447;margin:23px 0 10px}
 .program-modal-box ul{padding-left:22px;color:#596579;line-height:1.9}
 .program-modal-schedule{background:#f4f6fa;border-left:4px solid #c69b42;border-radius:8px;padding:15px;margin-top:20px;color:#102447;font-weight:700}
-.program-modal-listen,.program-modal-participate{display:inline-block;margin-top:22px;padding:13px 20px;border-radius:8px;font-weight:700;text-decoration:none;text-align:center}
+.program-modal-listen,.program-modal-participate{display:inline-block;margin-top:22px;padding:13px 20px;border-radius:8px;font-weight:700;text-decoration:none;text-align:center;transition:.25s}
 .program-modal-listen{background:#102447;color:white}
-.program-modal-listen:hover{background:#c69b42;color:#102447}
+.program-modal-listen:hover{background:#c69b42;color:#102447;transform:translateY(-3px)}
 .program-modal-participate{margin-left:8px;background:#c69b42;color:#102447}
-.program-modal-participate:hover{background:#e0b957}
+.program-modal-participate:hover{background:#e0b957;transform:translateY(-3px)}
+
+/* NUEVOS BOTONES DINÁMICOS */
+.dynamic-action{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border:0;border-radius:10px;background:#c69b42;color:#102447;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.dynamic-action:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.18);background:#e5bd63}
+.dynamic-action:active{transform:scale(.95)}
+.dynamic-action.dark{background:#102447;color:#fff}
+.dynamic-action.dark:hover{background:#1c3c6a}
+.dynamic-action:focus-visible{outline:3px solid #c69b42;outline-offset:4px}
+.dynamic-action .action-icon{font-size:19px}
+.contact-extra-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin-top:22px}
+
+/* BARRA FLOTANTE */
+.floating-actions{position:fixed;right:18px;bottom:22px;z-index:8000;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.floating-action{width:52px;height:52px;border:0;border-radius:50%;background:#102447;color:white;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;box-shadow:0 5px 18px rgba(0,0,0,.25);cursor:pointer;transition:transform .25s,background .25s}
+.floating-action:hover{background:#c69b42;color:#102447;transform:scale(1.12) rotate(-5deg)}
+.floating-action.top-action{background:#c69b42;color:#102447}
+.floating-action.top-action:hover{background:#102447;color:white}
+.floating-action:focus-visible{outline:3px solid #c69b42;outline-offset:4px}
+.floating-label{position:absolute;right:62px;background:#102447;color:white;padding:7px 11px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap;opacity:0;transform:translateX(8px);pointer-events:none;transition:.2s}
+.floating-action:hover .floating-label{opacity:1;transform:translateX(0)}
+.live-pulse{display:inline-block;width:9px;height:9px;background:#27c76f;border-radius:50%;margin-right:5px;animation:pulseLive 1.5s infinite}
+@keyframes pulseLive{0%{box-shadow:0 0 0 0 rgba(39,199,111,.7)}70%{box-shadow:0 0 0 9px rgba(39,199,111,0)}100%{box-shadow:0 0 0 0 rgba(39,199,111,0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalUp{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes buttonPop{0%{transform:scale(.95)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.button-pop{animation:buttonPop .3s ease}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 
 @media(max-width:850px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){
@@ -78,6 +114,13 @@
 .program-modal-box{padding:27px 20px}
 .program-modal-box h2{font-size:23px}
 .program-modal-listen,.program-modal-participate{display:block;margin:14px 0 0}
+.floating-actions{right:12px;bottom:13px;gap:8px}
+.floating-action{width:46px;height:46px;font-size:19px}
+.contact-extra-actions{flex-direction:column;align-items:stretch}
+.contact-extra-actions .dynamic-action{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
@@ -127,16 +170,14 @@
 <div class="player-card">
 <div class="player-icon"><span>♫</span></div>
 <div class="player-info">
-<span class="player-label">● TRANSMISIÓN EN VIVO</span>
+<span class="player-label"><span class="live-pulse"></span>TRANSMISIÓN EN VIVO</span>
 <h2>Escucha Pisciotti Stereo 2.0</h2>
 <p>Conéctate desde Caño de Palma para Colombia y el mundo.</p>
 <audio id="radioAudio" controls preload="none" playsinline style="display:block;width:100%;max-width:420px;margin-top:14px;">
 <source src="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1" type="audio/mpeg">
 Tu navegador no puede reproducir esta transmisión.
 </audio>
-<a class="player-direct-link" href="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1" target="_blank" rel="noopener">
-Escuchar directamente en Pisciotti Stereo
-</a>
+<a class="player-direct-link" href="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1" target="_blank" rel="noopener">Escuchar directamente en Pisciotti Stereo</a>
 </div>
 </div>
 <p class="player-note">Pulsa ▶ para escuchar la emisora. Si no comienza la reproducción, utiliza el enlace directo.</p>
@@ -157,31 +198,26 @@ Escuchar directamente en Pisciotti Stereo
 <p>Noticias, mensajes, acontecimientos y novedades de nuestra comunidad.</p>
 <span class="program-action">CONOCE EL PROGRAMA →</span>
 </article>
-
 <article class="program-card program-clickable" data-program="aula" tabindex="0" role="button" aria-label="Conocer el programa Aula al aire">
 <div class="program-icon">🎓</div><h3>Aula al aire</h3>
 <p>Lectura, escritura, matemáticas, inglés y experiencias de aprendizaje.</p>
 <span class="program-action">CONOCE EL PROGRAMA →</span>
 </article>
-
 <article class="program-card program-clickable" data-program="voces" tabindex="0" role="button" aria-label="Conocer el programa Voces estudiantiles">
 <div class="program-icon">🎙️</div><h3>Voces estudiantiles</h3>
 <p>Entrevistas, opiniones, noticias y talentos de nuestros estudiantes.</p>
 <span class="program-action">CONOCE EL PROGRAMA →</span>
 </article>
-
 <article class="program-card program-clickable" data-program="tierra" tabindex="0" role="button" aria-label="Conocer el programa Voces de mi tierra">
 <div class="program-icon">🌿</div><h3>Voces de mi tierra</h3>
 <p>Tradiciones, relatos, cultura, patrimonio y saberes de nuestra región.</p>
 <span class="program-action">CONOCE EL PROGRAMA →</span>
 </article>
-
 <article class="program-card program-clickable" data-program="campo" tabindex="0" role="button" aria-label="Conocer el programa Campo y conocimiento">
 <div class="program-icon">🌾</div><h3>Campo y conocimiento</h3>
 <p>Agricultura, ambiente, producción agropecuaria y saberes del territorio.</p>
 <span class="program-action">CONOCE EL PROGRAMA →</span>
 </article>
-
 <article class="program-card program-clickable" data-program="ideas" tabindex="0" role="button" aria-label="Conocer el programa Ideas que transforman">
 <div class="program-icon">💡</div><h3>Ideas que transforman</h3>
 <p>Creatividad, ciencia, tecnología y proyectos que construyen futuro.</p>
@@ -192,6 +228,13 @@ Escuchar directamente en Pisciotti Stereo
 <div class="schedule-block">
 <h3>📅 Programación de lunes a viernes</h3>
 <p class="schedule-intro">Acompáñanos de 5:00 de la mañana a 4:00 de la tarde con espacios de espiritualidad, educación, información, cultura y entretenimiento.</p>
+
+<button class="schedule-toggle" id="scheduleToggle" type="button" aria-expanded="true" aria-controls="scheduleContent">
+<span id="scheduleToggleIcon">📅</span>
+<span id="scheduleToggleText">OCULTAR PROGRAMACIÓN</span>
+</button>
+
+<div class="schedule-content" id="scheduleContent">
 <div class="schedule-table-wrap">
 <table class="schedule-table">
 <thead><tr><th>Horario</th><th>Programa</th><th>Contenido</th></tr></thead>
@@ -222,6 +265,7 @@ Escuchar directamente en Pisciotti Stereo
 <li>12:00 m. – 2:00 p. m.: Música tropical y regional.</li>
 <li>2:00 p. m. – 4:00 p. m.: Música variada y propagandas.</li>
 </ul>
+</div>
 </div>
 </div>
 </div>
@@ -316,9 +360,22 @@ Escuchar directamente en Pisciotti Stereo
 <h2>¿Tienes algo que contar?</h2>
 <p>Invitamos a estudiantes, docentes, familias y habitantes de nuestra comunidad a participar en Pisciotti Stereo 2.0. Envíanos tus saludos, propuestas, noticias y mensajes.</p>
 </div>
+
 <div class="contact-buttons">
 <a class="btn-primary" href="mailto:pisciottistereo@outlook.com">✉️ ESCRIBIR POR CORREO</a>
 <button class="btn-secondary" type="button" disabled title="Próximamente habilitaremos WhatsApp">📱 WHATSAPP PRÓXIMAMENTE</button>
+</div>
+
+<div class="contact-extra-actions">
+<a class="dynamic-action" id="songRequestButton" href="mailto:pisciottistereo@outlook.com?subject=Solicitud%20musical">
+<span class="action-icon">🎵</span> PEDIR UNA CANCIÓN
+</a>
+<a class="dynamic-action dark" id="greetingButton" href="mailto:pisciottistereo@outlook.com?subject=Saludo%20para%20la%20emisora">
+<span class="action-icon">💬</span> ENVIAR UN SALUDO
+</a>
+<a class="dynamic-action" href="#programacion">
+<span class="action-icon">📅</span> VER PROGRAMACIÓN
+</a>
 </div>
 </div>
 </section>
@@ -334,6 +391,22 @@ Escuchar directamente en Pisciotti Stereo
 <small>© <span id="currentYear">2026</span> Pisciotti Stereo 2.0. Proyecto educativo y comunitario. Todos los derechos reservados.</small>
 </div>
 </footer>
+
+<!-- BARRA FLOTANTE DE ACCIONES -->
+<div class="floating-actions" aria-label="Acciones rápidas">
+<a class="floating-action" href="#escuchar" aria-label="Escuchar emisora">
+<span>▶</span><span class="floating-label">Escuchar emisora</span>
+</a>
+<a class="floating-action" href="#contacto" aria-label="Pedir una canción">
+<span>🎵</span><span class="floating-label">Pedir una canción</span>
+</a>
+<a class="floating-action" href="#programacion" aria-label="Ver programación">
+<span>📅</span><span class="floating-label">Ver programación</span>
+</a>
+<button class="floating-action top-action" id="backToTop" type="button" aria-label="Volver al inicio">
+<span>↑</span><span class="floating-label">Volver al inicio</span>
+</button>
+</div>
 
 <!-- VENTANA INTERACTIVA DE LOS SEIS PROGRAMAS -->
 <div class="program-modal" id="programModal" role="dialog" aria-modal="true" aria-labelledby="programModalTitle">
@@ -364,398 +437,325 @@ Escuchar directamente en Pisciotti Stereo
 
 /* INFORMACIÓN DE LOS SEIS PROGRAMAS */
 const programInformation = {
-  "buenos-dias": {
-    icon: "🌅",
-    title: "Buenos días, comunidad",
-    description: "Un espacio para comenzar la jornada bien informados y conectados con la vida de Caño de Palma y sus alrededores.",
-    purpose: "Informar, integrar y fortalecer los vínculos entre la institución educativa y la comunidad.",
-    topics: [
-      "Saludos y mensajes para las familias y habitantes.",
-      "Noticias y acontecimientos de la comunidad.",
-      "Información de interés institucional.",
-      "Fechas especiales y celebraciones.",
-      "Mensajes positivos para comenzar el día."
-    ],
-    schedule: "HORARIO: LUNES A VIERNES · 7:00 A. M. – 8:00 A. M."
-  },
-
-  "aula": {
-    icon: "🎓",
-    title: "Aula al aire",
-    description: "Un aula que llega a través de la radio. Un espacio para aprender, descubrir conocimientos y fortalecer las habilidades escolares.",
-    purpose: "Promover el aprendizaje, la curiosidad y el gusto por el conocimiento mediante contenidos educativos y participativos.",
-    topics: [
-      "Lectura, escritura y comprensión lectora.",
-      "Matemáticas para la vida cotidiana.",
-      "Inglés y expresiones básicas de comunicación.",
-      "Ciencia, ambiente y cultura general.",
-      "Consejos y estrategias para aprender mejor."
-    ],
-    schedule: "HORARIO: LUNES A VIERNES · 8:00 A. M. – 9:00 A. M."
-  },
-
-  "voces": {
-    icon: "🎙️",
-    title: "Voces estudiantiles",
-    description: "Un espacio creado para que los estudiantes sean protagonistas de la comunicación escolar y compartan sus ideas, talentos y experiencias.",
-    purpose: "Desarrollar la expresión oral, la escucha, el pensamiento crítico, la creatividad y la participación estudiantil.",
-    topics: [
-      "Entrevistas a estudiantes, docentes y miembros de la comunidad.",
-      "Opiniones y conversaciones sobre temas escolares.",
-      "Noticias y acontecimientos de la institución.",
-      "Talentos artísticos, culturales y deportivos.",
-      "Relatos, recomendaciones y producciones estudiantiles."
-    ],
-    schedule: "HORARIO: LUNES A VIERNES · 9:00 A. M. – 10:00 A. M."
-  },
-
-  "tierra": {
-    icon: "🌿",
-    title: "Voces de mi tierra",
-    description: "Un recorrido sonoro por la historia, las costumbres, los personajes y las tradiciones que dan identidad a Caño de Palma y a nuestra región.",
-    purpose: "Rescatar, valorar y difundir la memoria cultural y los saberes de nuestros mayores y de la comunidad.",
-    topics: [
-      "Relatos, mitos, leyendas y cuentos de la región.",
-      "Tradiciones, fiestas y celebraciones populares.",
-      "Música, danzas y expresiones culturales del territorio.",
-      "Entrevistas a portadores de saberes y personajes locales.",
-      "Historia, patrimonio e identidad de nuestra comunidad."
-    ],
-    schedule: "HORARIO: LUNES A VIERNES · 2:00 P. M. – 3:00 P. M."
-  },
-
-  "campo": {
-    icon: "🌾",
-    title: "Campo y conocimiento",
-    description: "Un espacio para descubrir el mundo agropecuario, aprender del campo y compartir experiencias sobre producción, ambiente y sostenibilidad.",
-    purpose: "Fortalecer la cultura ambiental y agropecuaria mediante la divulgación de conocimientos, experiencias escolares y saberes campesinos.",
-    topics: [
-      "Cultivos, huertas escolares y semilleros.",
-      "Cuidado de animales y producción agropecuaria.",
-      "Piscicultura y aprovechamiento responsable del agua.",
-      "Protección del suelo, biodiversidad y medioambiente.",
-      "Emprendimientos rurales e innovación en el campo."
-    ],
-    schedule: "HORARIO: LUNES A VIERNES · 1:00 P. M. – 2:00 P. M."
-  },
-
-  "ideas": {
-    icon: "💡",
-    title: "Ideas que transforman",
-    description: "Un espacio para imaginar, crear y compartir proyectos que aportan soluciones a las necesidades de la escuela y la comunidad.",
-    purpose: "Estimular la creatividad, el pensamiento crítico, la investigación y la capacidad de proponer soluciones a situaciones del entorno.",
-    topics: [
-      "Inventos, creatividad y proyectos escolares.",
-      "Experimentos y curiosidades científicas.",
-      "Tecnología y herramientas digitales para aprender.",
-      "Emprendimiento e iniciativas juveniles.",
-      "Soluciones innovadoras para mejorar la comunidad."
-    ],
-    schedule: "HORARIO: LUNES A VIERNES · 3:00 P. M. – 4:00 P. M."
-  }
+"buenos-dias":{
+icon:"🌅",title:"Buenos días, comunidad",
+description:"Un espacio para comenzar la jornada bien informados y conectados con la vida de Caño de Palma y sus alrededores.",
+purpose:"Informar, integrar y fortalecer los vínculos entre la institución educativa y la comunidad.",
+topics:["Saludos y mensajes para las familias y habitantes.","Noticias y acontecimientos de la comunidad.","Información de interés institucional.","Fechas especiales y celebraciones.","Mensajes positivos para comenzar el día."],
+schedule:"HORARIO: LUNES A VIERNES · 7:00 A. M. – 8:00 A. M."
+},
+"aula":{
+icon:"🎓",title:"Aula al aire",
+description:"Un aula que llega a través de la radio. Un espacio para aprender, descubrir conocimientos y fortalecer las habilidades escolares.",
+purpose:"Promover el aprendizaje, la curiosidad y el gusto por el conocimiento mediante contenidos educativos y participativos.",
+topics:["Lectura, escritura y comprensión lectora.","Matemáticas para la vida cotidiana.","Inglés y expresiones básicas de comunicación.","Ciencia, ambiente y cultura general.","Consejos y estrategias para aprender mejor."],
+schedule:"HORARIO: LUNES A VIERNES · 8:00 A. M. – 9:00 A. M."
+},
+"voces":{
+icon:"🎙️",title:"Voces estudiantiles",
+description:"Un espacio creado para que los estudiantes sean protagonistas de la comunicación escolar y compartan sus ideas, talentos y experiencias.",
+purpose:"Desarrollar la expresión oral, la escucha, el pensamiento crítico, la creatividad y la participación estudiantil.",
+topics:["Entrevistas a estudiantes, docentes y miembros de la comunidad.","Opiniones y conversaciones sobre temas escolares.","Noticias y acontecimientos de la institución.","Talentos artísticos, culturales y deportivos.","Relatos, recomendaciones y producciones estudiantiles."],
+schedule:"HORARIO: LUNES A VIERNES · 9:00 A. M. – 10:00 A. M."
+},
+"tierra":{
+icon:"🌿",title:"Voces de mi tierra",
+description:"Un recorrido sonoro por la historia, las costumbres, los personajes y las tradiciones que dan identidad a Caño de Palma y a nuestra región.",
+purpose:"Rescatar, valorar y difundir la memoria cultural y los saberes de nuestros mayores y de la comunidad.",
+topics:["Relatos, mitos, leyendas y cuentos de la región.","Tradiciones, fiestas y celebraciones populares.","Música, danzas y expresiones culturales del territorio.","Entrevistas a portadores de saberes y personajes locales.","Historia, patrimonio e identidad de nuestra comunidad."],
+schedule:"HORARIO: LUNES A VIERNES · 2:00 P. M. – 3:00 P. M."
+},
+"campo":{
+icon:"🌾",title:"Campo y conocimiento",
+description:"Un espacio para descubrir el mundo agropecuario, aprender del campo y compartir experiencias sobre producción, ambiente y sostenibilidad.",
+purpose:"Fortalecer la cultura ambiental y agropecuaria mediante la divulgación de conocimientos, experiencias escolares y saberes campesinos.",
+topics:["Cultivos, huertas escolares y semilleros.","Cuidado de animales y producción agropecuaria.","Piscicultura y aprovechamiento responsable del agua.","Protección del suelo, biodiversidad y medioambiente.","Emprendimientos rurales e innovación en el campo."],
+schedule:"HORARIO: LUNES A VIERNES · 1:00 P. M. – 2:00 P. M."
+},
+"ideas":{
+icon:"💡",title:"Ideas que transforman",
+description:"Un espacio para imaginar, crear y compartir proyectos que aportan soluciones a las necesidades de la escuela y la comunidad.",
+purpose:"Estimular la creatividad, el pensamiento crítico, la investigación y la capacidad de proponer soluciones a situaciones del entorno.",
+topics:["Inventos, creatividad y proyectos escolares.","Experimentos y curiosidades científicas.","Tecnología y herramientas digitales para aprender.","Emprendimiento e iniciativas juveniles.","Soluciones innovadoras para mejorar la comunidad."],
+schedule:"HORARIO: LUNES A VIERNES · 3:00 P. M. – 4:00 P. M."
+}
 };
 
-const programModal = document.getElementById("programModal");
-const programModalIcon = document.getElementById("programModalIcon");
-const programModalTitle = document.getElementById("programModalTitle");
-const programModalDescription = document.getElementById("programModalDescription");
-const programModalPurpose = document.getElementById("programModalPurpose");
-const programModalTopics = document.getElementById("programModalTopics");
-const programModalSchedule = document.getElementById("programModalSchedule");
-const programModalClose = document.getElementById("programModalClose");
-const programModalListen = document.getElementById("programModalListen");
-const programModalParticipate = document.getElementById("programModalParticipate");
+const programModal=document.getElementById("programModal");
+const programModalIcon=document.getElementById("programModalIcon");
+const programModalTitle=document.getElementById("programModalTitle");
+const programModalDescription=document.getElementById("programModalDescription");
+const programModalPurpose=document.getElementById("programModalPurpose");
+const programModalTopics=document.getElementById("programModalTopics");
+const programModalSchedule=document.getElementById("programModalSchedule");
+const programModalClose=document.getElementById("programModalClose");
+const programModalListen=document.getElementById("programModalListen");
+const programModalParticipate=document.getElementById("programModalParticipate");
 
-function openProgram(programId) {
-  const program = programInformation[programId];
-  if (!program) return;
+function openProgram(programId){
+const program=programInformation[programId];
+if(!program)return;
 
-  programModalIcon.textContent = program.icon;
-  programModalTitle.textContent = program.title;
-  programModalDescription.textContent = program.description;
-  programModalPurpose.textContent = program.purpose;
-  programModalSchedule.textContent = program.schedule;
+programModalIcon.textContent=program.icon;
+programModalTitle.textContent=program.title;
+programModalDescription.textContent=program.description;
+programModalPurpose.textContent=program.purpose;
+programModalSchedule.textContent=program.schedule;
 
-  /* PREPARAR CORREO PERSONALIZADO PARA CADA PROGRAMA */
-  const emailSubject = "Participación en el programa " + program.title;
+const emailSubject="Participación en el programa "+program.title;
+const emailBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
+"Quiero participar en el programa: "+program.title+".\n\n"+
+"Mi propuesta, pregunta o mensaje es:\n\n\n"+
+"Nombre:\nComunidad o institución:\n\n"+
+"Gracias por escuchar mi participación.";
 
-  const emailBody =
-    "Hola, equipo de Pisciotti Stereo 2.0:\n\n" +
-    "Quiero participar en el programa: " + program.title + ".\n\n" +
-    "Mi propuesta, pregunta o mensaje es:\n\n\n" +
-    "Nombre:\n" +
-    "Comunidad o institución:\n\n" +
-    "Gracias por escuchar mi participación.";
+programModalParticipate.href="mailto:pisciottistereo@outlook.com?subject="+encodeURIComponent(emailSubject)+"&body="+encodeURIComponent(emailBody);
 
-  programModalParticipate.href =
-    "mailto:pisciottistereo@outlook.com" +
-    "?subject=" + encodeURIComponent(emailSubject) +
-    "&body=" + encodeURIComponent(emailBody);
+programModalTopics.innerHTML="";
+program.topics.forEach(function(topic){
+const item=document.createElement("li");
+item.textContent=topic;
+programModalTopics.appendChild(item);
+});
 
-  programModalTopics.innerHTML = "";
-
-  program.topics.forEach(function(topic) {
-    const item = document.createElement("li");
-    item.textContent = topic;
-    programModalTopics.appendChild(item);
-  });
-
-  programModal.classList.add("active");
-  document.body.style.overflow = "hidden";
-  programModalClose.focus();
+programModal.classList.add("active");
+document.body.style.overflow="hidden";
+programModalClose.focus();
 }
 
-function closeProgram() {
-  programModal.classList.remove("active");
-  document.body.style.overflow = "";
+function closeProgram(){
+programModal.classList.remove("active");
+document.body.style.overflow="";
 }
 
-document.querySelectorAll(".program-clickable").forEach(function(card) {
-  card.addEventListener("click", function() {
-    openProgram(card.dataset.program);
-  });
-
-  card.addEventListener("keydown", function(event) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openProgram(card.dataset.program);
-    }
-  });
+document.querySelectorAll(".program-clickable").forEach(function(card){
+card.addEventListener("click",function(){openProgram(card.dataset.program)});
+card.addEventListener("keydown",function(event){
+if(event.key==="Enter"||event.key===" "){
+event.preventDefault();
+openProgram(card.dataset.program);
+}
+});
 });
 
-programModalClose.addEventListener("click", closeProgram);
-
-programModal.addEventListener("click", function(event) {
-  if (event.target === programModal) {
-    closeProgram();
-  }
+programModalClose.addEventListener("click",closeProgram);
+programModal.addEventListener("click",function(event){
+if(event.target===programModal)closeProgram();
 });
-
-programModalListen.addEventListener("click", closeProgram);
-
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closeProgram();
-  }
-});
+programModalListen.addEventListener("click",closeProgram);
 
 /* GALERÍA INSTITUCIONAL */
-const galleryCategories = [
-  {
-    folder: "01_LECTURA",
-    title: "Lectura y aprendizaje",
-    description: "Experiencias de lectura, escritura y comprensión lectora."
-  },
-  {
-    folder: "02_ACTIVIDADES_PEDAGOGICAS",
-    title: "Actividades pedagógicas",
-    description: "Experiencias de aula y procesos de enseñanza y aprendizaje."
-  },
-  {
-    folder: "03_COMUNIDAD",
-    title: "Comunidad educativa",
-    description: "Encuentros, familias y actividades comunitarias."
-  },
-  {
-    folder: "04_PARTICIPACION_ESTUDIANTIL",
-    title: "Participación estudiantil",
-    description: "Liderazgo, convivencia y participación de los estudiantes."
-  },
-  {
-    folder: "05_LABORATORIO_AGROPECUARIO",
-    title: "Laboratorio Agropecuario",
-    description: "Proyectos productivos, cultivos y experiencias ambientales."
-  },
-  {
-    folder: "06_CI_SON_CANOA",
-    title: "CI Son Canoa",
-    description: "Experiencias culturales, musicales y tradiciones locales."
-  }
+const galleryCategories=[
+{folder:"01_LECTURA",title:"Lectura y aprendizaje",description:"Experiencias de lectura, escritura y comprensión lectora."},
+{folder:"02_ACTIVIDADES_PEDAGOGICAS",title:"Actividades pedagógicas",description:"Experiencias de aula y procesos de enseñanza y aprendizaje."},
+{folder:"03_COMUNIDAD",title:"Comunidad educativa",description:"Encuentros, familias y actividades comunitarias."},
+{folder:"04_PARTICIPACION_ESTUDIANTIL",title:"Participación estudiantil",description:"Liderazgo, convivencia y participación de los estudiantes."},
+{folder:"05_LABORATORIO_AGROPECUARIO",title:"Laboratorio Agropecuario",description:"Proyectos productivos, cultivos y experiencias ambientales."},
+{folder:"06_CI_SON_CANOA",title:"CI Son Canoa",description:"Experiencias culturales, musicales y tradiciones locales."}
 ];
 
-const galleryContainer = document.getElementById("galleryCategories");
-const galleryStatus = document.getElementById("galleryStatus");
-const lightbox = document.getElementById("galleryLightbox");
-const largeImage = document.getElementById("galleryLargeImage");
-const galleryCaption = document.getElementById("galleryCaption");
-const closeButton = document.getElementById("galleryClose");
+const galleryContainer=document.getElementById("galleryCategories");
+const galleryStatus=document.getElementById("galleryStatus");
+const lightbox=document.getElementById("galleryLightbox");
+const largeImage=document.getElementById("galleryLargeImage");
+const galleryCaption=document.getElementById("galleryCaption");
+const closeButton=document.getElementById("galleryClose");
 
-function openGalleryImage(url, title) {
-  largeImage.src = url;
-  largeImage.alt = title;
-  galleryCaption.textContent = title;
-  lightbox.classList.add("active");
+function openGalleryImage(url,title){
+largeImage.src=url;
+largeImage.alt=title;
+galleryCaption.textContent=title;
+lightbox.classList.add("active");
 }
 
-function closeGalleryImage() {
-  lightbox.classList.remove("active");
-  largeImage.src = "";
-  largeImage.alt = "";
+function closeGalleryImage(){
+lightbox.classList.remove("active");
+largeImage.src="";
+largeImage.alt="";
 }
 
-closeButton.addEventListener("click", closeGalleryImage);
-
-lightbox.addEventListener("click", function(event) {
-  if (event.target === lightbox) {
-    closeGalleryImage();
-  }
+closeButton.addEventListener("click",closeGalleryImage);
+lightbox.addEventListener("click",function(event){
+if(event.target===lightbox)closeGalleryImage();
 });
 
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    closeGalleryImage();
-  }
+async function loadGallery(){
+galleryStatus.textContent="Cargando fotografías institucionales...";
+galleryStatus.classList.remove("gallery-error");
+galleryContainer.innerHTML="";
+
+try{
+const apiUrl="https://api.github.com/repos/vocesnativas/PisciottiStereo/git/trees/main?recursive=1";
+const response=await fetch(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
+
+if(!response.ok)throw new Error("GitHub respondió con el código "+response.status);
+
+const data=await response.json();
+if(!Array.isArray(data.tree))throw new Error("GitHub no devolvió el listado de archivos.");
+if(data.truncated)throw new Error("El listado de archivos de GitHub llegó incompleto.");
+
+let totalPhotos=0;
+let loadedCategories=0;
+
+for(const category of galleryCategories){
+const photos=data.tree.filter(function(file){
+return file.type==="blob"&&file.path.startsWith(category.folder+"/")&&/\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
 });
 
-async function loadGallery() {
-  galleryStatus.textContent = "Cargando fotografías institucionales...";
-  galleryStatus.classList.remove("gallery-error");
-  galleryContainer.innerHTML = "";
+if(photos.length===0)continue;
 
-  try {
-    const apiUrl =
-      "https://api.github.com/repos/vocesnativas/PisciottiStereo/git/trees/main?recursive=1";
+photos.sort(function(a,b){
+return a.path.localeCompare(b.path,"es",{numeric:true,sensitivity:"base"});
+});
 
-    const response = await fetch(apiUrl, {
-      headers: {
-        "Accept": "application/vnd.github+json"
-      },
-      cache: "no-store"
-    });
+const categorySection=document.createElement("section");
+categorySection.className="gallery-category";
 
-    if (!response.ok) {
-      throw new Error("GitHub respondió con el código " + response.status);
-    }
+const categoryHeading=document.createElement("div");
+categoryHeading.className="gallery-category-heading";
 
-    const data = await response.json();
+const heading=document.createElement("h3");
+heading.textContent=category.title;
 
-    if (!Array.isArray(data.tree)) {
-      throw new Error("GitHub no devolvió el listado de archivos.");
-    }
+const description=document.createElement("p");
+description.textContent=category.description;
 
-    if (data.truncated) {
-      throw new Error("El listado de archivos de GitHub llegó incompleto.");
-    }
+categoryHeading.appendChild(heading);
+categoryHeading.appendChild(description);
+categorySection.appendChild(categoryHeading);
 
-    let totalPhotos = 0;
-    let loadedCategories = 0;
+const categoryGrid=document.createElement("div");
+categoryGrid.className="gallery-grid";
 
-    for (const category of galleryCategories) {
-      const photos = data.tree.filter(function(file) {
-        return file.type === "blob" &&
-          file.path.startsWith(category.folder + "/") &&
-          /\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
-      });
+for(const photo of photos){
+const imageUrl="https://raw.githubusercontent.com/vocesnativas/PisciottiStereo/main/"+
+photo.path.split("/").map(encodeURIComponent).join("/");
 
-      if (photos.length === 0) {
-        continue;
-      }
+const imageCard=document.createElement("article");
+imageCard.className="gallery-card";
+imageCard.tabIndex=0;
+imageCard.setAttribute("role","button");
+imageCard.setAttribute("aria-label","Ampliar fotografía de "+category.title);
 
-      photos.sort(function(a, b) {
-        return a.path.localeCompare(b.path, "es", {
-          numeric: true,
-          sensitivity: "base"
-        });
-      });
+const image=document.createElement("img");
+image.src=imageUrl;
+image.alt=category.title;
+image.loading="lazy";
+image.decoding="async";
 
-      const categorySection = document.createElement("section");
-      categorySection.className = "gallery-category";
+image.addEventListener("error",function(){
+imageCard.classList.add("image-unavailable");
+image.alt="No se pudo cargar esta fotografía";
+});
 
-      const categoryHeading = document.createElement("div");
-      categoryHeading.className = "gallery-category-heading";
+const imageInfo=document.createElement("div");
+imageInfo.className="gallery-card-info";
 
-      const heading = document.createElement("h3");
-      heading.textContent = category.title;
+const imageTitle=document.createElement("h3");
+imageTitle.textContent=category.title;
 
-      const description = document.createElement("p");
-      description.textContent = category.description;
+const imageDescription=document.createElement("p");
+imageDescription.textContent=category.description;
 
-      categoryHeading.appendChild(heading);
-      categoryHeading.appendChild(description);
-      categorySection.appendChild(categoryHeading);
+imageInfo.appendChild(imageTitle);
+imageInfo.appendChild(imageDescription);
+imageCard.appendChild(image);
+imageCard.appendChild(imageInfo);
 
-      const categoryGrid = document.createElement("div");
-      categoryGrid.className = "gallery-grid";
-
-      for (const photo of photos) {
-        const imageUrl =
-          "https://raw.githubusercontent.com/vocesnativas/PisciottiStereo/main/" +
-          photo.path.split("/").map(encodeURIComponent).join("/");
-
-        const imageCard = document.createElement("article");
-        imageCard.className = "gallery-card";
-        imageCard.tabIndex = 0;
-        imageCard.setAttribute("role", "button");
-        imageCard.setAttribute(
-          "aria-label",
-          "Ampliar fotografía de " + category.title
-        );
-
-        const image = document.createElement("img");
-        image.src = imageUrl;
-        image.alt = category.title;
-        image.loading = "lazy";
-        image.decoding = "async";
-
-        image.addEventListener("error", function() {
-          imageCard.classList.add("image-unavailable");
-          image.alt = "No se pudo cargar esta fotografía";
-        });
-
-        const imageInfo = document.createElement("div");
-        imageInfo.className = "gallery-card-info";
-
-        const imageTitle = document.createElement("h3");
-        imageTitle.textContent = category.title;
-
-        const imageDescription = document.createElement("p");
-        imageDescription.textContent = category.description;
-
-        imageInfo.appendChild(imageTitle);
-        imageInfo.appendChild(imageDescription);
-
-        imageCard.appendChild(image);
-        imageCard.appendChild(imageInfo);
-
-        imageCard.addEventListener("click", function() {
-          openGalleryImage(imageUrl, category.title);
-        });
-
-        imageCard.addEventListener("keydown", function(event) {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openGalleryImage(imageUrl, category.title);
-          }
-        });
-
-        categoryGrid.appendChild(imageCard);
-      }
-
-      categorySection.appendChild(categoryGrid);
-      galleryContainer.appendChild(categorySection);
-
-      totalPhotos += photos.length;
-      loadedCategories++;
-    }
-
-    if (totalPhotos > 0) {
-      galleryStatus.textContent =
-        "Explora nuestras " + totalPhotos +
-        " fotografías organizadas en " + loadedCategories +
-        " categorías de la comunidad educativa.";
-    } else {
-      throw new Error("No se encontraron fotografías en las seis carpetas.");
-    }
-
-  } catch (error) {
-    console.error("Error cargando la galería:", error);
-
-    galleryStatus.textContent =
-      "No fue posible cargar las fotografías. Intenta actualizar la página.";
-
-    galleryStatus.classList.add("gallery-error");
-  }
+imageCard.addEventListener("click",function(){openGalleryImage(imageUrl,category.title)});
+imageCard.addEventListener("keydown",function(event){
+if(event.key==="Enter"||event.key===" "){
+event.preventDefault();
+openGalleryImage(imageUrl,category.title);
 }
+});
+
+categoryGrid.appendChild(imageCard);
+}
+
+categorySection.appendChild(categoryGrid);
+galleryContainer.appendChild(categorySection);
+totalPhotos+=photos.length;
+loadedCategories++;
+}
+
+if(totalPhotos>0){
+galleryStatus.textContent="Explora nuestras "+totalPhotos+" fotografías organizadas en "+loadedCategories+" categorías de la comunidad educativa.";
+}else{
+throw new Error("No se encontraron fotografías en las seis carpetas.");
+}
+
+}catch(error){
+console.error("Error cargando la galería:",error);
+galleryStatus.textContent="No fue posible cargar las fotografías. Intenta actualizar la página.";
+galleryStatus.classList.add("gallery-error");
+}
+}
+
+/* BOTÓN DESPLEGABLE DE PROGRAMACIÓN */
+const scheduleToggle=document.getElementById("scheduleToggle");
+const scheduleContent=document.getElementById("scheduleContent");
+const scheduleToggleText=document.getElementById("scheduleToggleText");
+const scheduleToggleIcon=document.getElementById("scheduleToggleIcon");
+
+scheduleToggle.addEventListener("click",function(){
+const isExpanded=scheduleToggle.getAttribute("aria-expanded")==="true";
+scheduleToggle.setAttribute("aria-expanded",String(!isExpanded));
+scheduleContent.classList.toggle("collapsed",isExpanded);
+scheduleToggleText.textContent=isExpanded?"MOSTRAR PROGRAMACIÓN":"OCULTAR PROGRAMACIÓN";
+scheduleToggleIcon.textContent=isExpanded?"📅":"📖";
+});
+
+/* BOTÓN VOLVER ARRIBA */
+document.getElementById("backToTop").addEventListener("click",function(){
+window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* CORREO PERSONALIZADO PARA SOLICITUDES MUSICALES */
+const songRequestButton=document.getElementById("songRequestButton");
+const songSubject="Solicitud musical - Pisciotti Stereo 2.0";
+const songBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
+"Quiero solicitar una canción.\n\n"+
+"Nombre de la canción:\n"+
+"Artista o intérprete:\n"+
+"Nombre de quien la solicita:\n"+
+"Dedicatoria:\n"+
+"Persona a quien va dirigida:\n\n"+
+"Gracias por tener en cuenta mi solicitud.";
+
+songRequestButton.href="mailto:pisciottistereo@outlook.com?subject="+encodeURIComponent(songSubject)+"&body="+encodeURIComponent(songBody);
+
+/* CORREO PERSONALIZADO PARA SALUDOS */
+const greetingButton=document.getElementById("greetingButton");
+const greetingSubject="Saludo para Pisciotti Stereo 2.0";
+const greetingBody="Hola, equipo de Pisciotti Stereo 2.0:\n\n"+
+"Quiero enviar el siguiente saludo:\n\n"+
+"Nombre de quien envía el saludo:\n"+
+"Saludo o mensaje:\n"+
+"Persona o comunidad destinataria:\n\n"+
+"Gracias por compartir mi mensaje.";
+
+greetingButton.href="mailto:pisciottistereo@outlook.com?subject="+encodeURIComponent(greetingSubject)+"&body="+encodeURIComponent(greetingBody);
+
+/* EFECTO DE RESPUESTA EN LOS BOTONES */
+document.querySelectorAll(".dynamic-action,.schedule-toggle,.floating-action").forEach(function(button){
+button.addEventListener("click",function(){
+button.classList.remove("button-pop");
+void button.offsetWidth;
+button.classList.add("button-pop");
+});
+});
+
+/* AÑO AUTOMÁTICO */
+document.getElementById("currentYear").textContent=new Date().getFullYear();
+
+/* TECLA ESCAPE PARA CERRAR VENTANAS */
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape"){
+closeProgram();
+closeGalleryImage();
+}
+});
 
 loadGallery();
 </script>
