@@ -10,6 +10,13 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
+/* IDENTIDAD INSTITUCIONAL DE PORTADA */
+.hero-institution{display:inline-flex;align-items:center;gap:13px;margin:0 0 24px;padding:10px 16px 10px 10px;border:1px solid rgba(229,189,104,.48);border-radius:12px;background:rgba(5,14,32,.48);backdrop-filter:blur(5px)}
+.hero-institution-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:#e5bd68;color:#08152e;font-size:15px;font-weight:900;letter-spacing:1px}
+.hero-institution strong{display:block;color:#fff;font-size:12px;letter-spacing:1.2px}
+.hero-institution small{display:block;margin-top:4px;color:#e5bd68;font-size:10px;font-weight:700;letter-spacing:1px}
+@media(max-width:550px){.hero-institution{margin-bottom:18px}.hero-institution-mark{width:42px;height:42px}.hero-institution strong{font-size:10px}.hero-institution small{font-size:9px}}
+
 /* GALERÍA */
 .gallery-section{background:#f4f6fa;padding:75px 0}
 .gallery-category{margin-top:45px}
@@ -230,6 +237,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <section class="hero" id="inicio">
 <div class="hero-overlay"></div>
 <div class="container hero-content">
+<div class="hero-institution"><span class="hero-institution-mark">OPN</span><span><strong>IED ÓSCAR PISCIOTTI NUMA</strong><small>CAÑO DE PALMA · EL BANCO, MAGDALENA</small></span></div>
 <span class="hero-label">● EMISORA EDUCATIVA Y COMUNITARIA</span>
 <p class="hero-location">CAÑO DE PALMA · EL BANCO · MAGDALENA</p>
 <h1>PISCIOTTI <span>STEREO 2.0</span></h1>
