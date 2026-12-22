@@ -154,10 +154,10 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 
 /* DON CHAVITO: GUÍA VIRTUAL */
 .don-chavito-widget{position:fixed;left:20px;bottom:22px;z-index:11000;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.don-chavito-toggle{display:flex;align-items:center;gap:10px;padding:8px 15px 8px 8px;border:2px solid #c69b42;border-radius:50px;background:#102447;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,.28);transition:.25s}
+.don-chavito-toggle{display:flex;align-items:center;justify-content:center;width:54px;height:54px;padding:4px;border:2px solid #c69b42;border-radius:50%;background:#102447;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,.28);transition:.25s}
 .don-chavito-toggle:hover{transform:translateY(-3px);background:#173b5e}
-.don-chavito-toggle img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #e3bd69}
-.don-chavito-toggle span{font-size:13px}
+.don-chavito-toggle img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #e3bd69}
+ .don-chavito-toggle span{display:none}
 .don-chavito-panel{display:none;width:min(340px,calc(100vw - 30px));background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 12px 38px rgba(0,0,0,.28);border:1px solid #e5e9f0;animation:modalUp .25s ease}
 .don-chavito-panel.active{display:block}
 .don-chavito-head{display:flex;align-items:center;gap:12px;padding:16px;background:#102447;color:#fff}
@@ -202,14 +202,12 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .community-message h3{font-size:21px}
 .community-signature{font-size:10px;line-height:1.8}
 .don-chavito-widget{left:10px;bottom:12px}
-.don-chavito-toggle img{width:46px;height:46px}
+.don-chavito-toggle{width:48px;height:48px}.don-chavito-toggle img{width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 .brand-crest{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid #e5bd68;padding:2px}
-.hero-institution-mark{overflow:hidden;padding:0;background:#fff}
-.hero-institution-mark img{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:550px){.brand-crest{width:42px;height:42px}}
 </style>
 </head>
@@ -241,7 +239,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <section class="hero" id="inicio">
 <div class="hero-overlay"></div>
 <div class="container hero-content">
-<div class="hero-institution"><span class="hero-institution-mark"><img src="data:image/webp;base64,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" alt="Escudo oficial de la IED Óscar Pisciotti Numa"></span><span><strong>IED ÓSCAR PISCIOTTI NUMA</strong><small>CAÑO DE PALMA · EL BANCO, MAGDALENA</small></span></div>
+<div class="hero-institution"><span><strong>IED ÓSCAR PISCIOTTI NUMA</strong><small>CAÑO DE PALMA · EL BANCO, MAGDALENA</small></span></div>
 <span class="hero-label">● EMISORA EDUCATIVA Y COMUNITARIA</span>
 <p class="hero-location">CAÑO DE PALMA · EL BANCO · MAGDALENA</p>
 <h1>PISCIOTTI <span>STEREO 2.0</span></h1>
