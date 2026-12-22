@@ -251,12 +251,16 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <span class="player-label"><span class="signal-dot" id="radioSignalDot"></span>RADIO POR INTERNET</span>
 <h2>Escucha Pisciotti Stereo 2.0</h2>
 <p>Conéctate desde Caño de Palma para Colombia y el mundo.</p>
-<audio id="radioAudio" controls preload="none" playsinline style="display:block;width:100%;max-width:520px;margin-top:14px;">
-<source src="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1" type="audio/mpeg">
-Tu navegador no puede reproducir esta transmisión.
-</audio>
-<p class="radio-status" id="radioStatus" role="status" aria-live="polite">Pulsa ▶ para conectarte a la emisora.</p>
-<a class="player-direct-link" href="https://usa14.fastcast4u.com/proxy/pisciottistereo?mp=%2F1" target="_blank" rel="noopener">Escuchar directamente en Pisciotti Stereo</a>
+<iframe
+src="https://fastcast4u.com/player/pisciottistereo/"
+title="Reproductor en vivo de Pisciotti Stereo 2.0"
+width="100%"
+height="400"
+style="display:block;width:100%;max-width:760px;margin-top:14px;border:0;border-radius:12px;background:#102447;"
+allow="autoplay"
+loading="lazy">
+</iframe>
+<a class="player-direct-link" href="https://fastcast4u.com/player/pisciottistereo/" target="_blank" rel="noopener">Abrir reproductor en una ventana nueva</a>
 </div>
 </div>
 <p class="player-note">Pulsa ▶ para escuchar la emisora. Si no comienza la reproducción, utiliza el enlace directo.</p>
