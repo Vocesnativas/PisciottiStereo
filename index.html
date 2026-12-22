@@ -769,7 +769,7 @@ const data=await response.json();
 const photos=(data.tree||[]).filter(function(file){
 return file.type==="blob"&&
 file.path.startsWith(news.folder+"/")&&
-/\\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
+/\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
 }).sort(function(a,b){
 return a.path.localeCompare(b.path,"es",{numeric:true,sensitivity:"base"});
 }).slice(0,3);
@@ -879,7 +879,7 @@ for(const category of galleryCategories){
 const photos=data.tree.filter(function(file){
 return file.type==="blob"&&
 file.path.startsWith(category.folder+"/")&&
-/\\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
+/\.(jpg|jpeg|png|webp|gif)$/i.test(file.path);
 });
 
 if(photos.length===0)continue;
